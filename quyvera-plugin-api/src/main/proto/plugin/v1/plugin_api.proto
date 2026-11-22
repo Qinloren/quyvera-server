@@ -1,0 +1,39 @@
+
+syntax = "proto3";
+
+package quyvera.plugin.v1;
+
+option java_multiple_files = true;
+option java_package = "com.zeeyeh.quyvera.plugin.api.v1";
+option java_outer_classname = "PluginApiProto";
+
+// 所有业务微服务统一实现这个服务。
+// 不需要为每个业务 API 单独定义 RPC。
+service PluginApiService {
+  rpc Invoke(PluginApiRequest) returns (PluginApiResponse);
+}
+
+message PluginApiRequest {
+  // 发起调用的插件标识
+  string plugin_id = 1;
+
+  // API 标识，例如 user.getUserById
+  string api = 2;
+
+  // JSON 格式的参数对象
+  string params_json = 3;
+}
+
+message PluginApiResponse {
+  // 是否调用成功
+  bool success = 1;
+
+  // JSON 格式的返回值，成功时有效
+  string result_json = 2;
+
+  // 错误代码
+  string error_code = 3;
+
+  // 错误描述
+  string error_message = 4;
+}
