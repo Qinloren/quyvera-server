@@ -1,5 +1,6 @@
 package com.zeeyeh.quyvera.plugin.sdk.service;
 
+import java.lang.reflect.Type;
 import java.util.Map;
 
 /**
@@ -14,5 +15,9 @@ public interface PluginServiceInvoker {
      * @param params 参数
      * @return JSON 兼容的数据
      */
-    Object invoke(String api, Map<String, Object> params);
+    <T> T invoke(String api, Map<String, Object> params, Type returnType);
+
+    default <T> T invoke(String apo, Map<String, Object> params, Class<T> returnType) {
+        return invoke(apo, params, (Type) returnType);
+    }
 }
