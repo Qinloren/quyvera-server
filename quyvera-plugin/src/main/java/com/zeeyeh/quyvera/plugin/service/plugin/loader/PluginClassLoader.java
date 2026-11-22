@@ -43,6 +43,8 @@ public final class PluginClassLoader extends URLClassLoader {
             "org.w3c.dom.",
             "org.xml.sax.",
             "org.ietf.jgss.",
+            "org.slf4j.",
+            "ch.qos.logbacl.",
 
             "com.zeeyeh.quyvera.plugin.api.",
             "com.zeeyeh.quyvera.plugin.sdk."
@@ -352,6 +354,12 @@ public final class PluginClassLoader extends URLClassLoader {
             } catch (ClassNotFoundException ignored) {
                 // 继续查找下一个依赖。
             }
+        }
+
+        // 主程序 classloader 垫底
+        try {
+            return getParent().loadClass(name);
+        } catch (ClassNotFoundException ignored) {
         }
 
         throw new ClassNotFoundException(
