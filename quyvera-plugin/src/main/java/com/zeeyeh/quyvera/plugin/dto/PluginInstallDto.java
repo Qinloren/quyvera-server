@@ -4,6 +4,7 @@ import com.zeeyeh.quyvera.plugin.domain.Plugin;
 import io.github.linpeilie.annotations.AutoMapper;
 import lombok.AllArgsConstructor;
 import lombok.Data;
+import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 插件安装请求参数
@@ -24,4 +25,9 @@ public class PluginInstallDto {
      * 描述
      */
     private String description;
+
+    /**
+     * 插件文件
+     */
+    private MultipartFile file;
 }
