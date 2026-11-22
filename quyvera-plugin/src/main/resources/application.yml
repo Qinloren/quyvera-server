@@ -1,5 +1,5 @@
 server:
-  port: 23337
+  port: 23336
 spring:
   config:
     import:
@@ -8,18 +8,20 @@ spring:
   application:
     name: quyvera-plugin
   grpc:
-    client:
-      channels:
-        quyvera-user:
-          address: discovery:///quyvera-user
-          negotiation-type: plaintext
-          default-load-balancing-policy: round-robin
+    server:
+      port: 24336
+  #    client:
+#      channels:
+#        quyvera-user:
+#          address: discovery:///quyvera-user
+#          negotiation-type: plaintext
+#          default-load-balancing-policy: round-robin
   cloud:
     nacos:
       discovery:
         enabled: true
         server-addr: ${NACOS_SERVER_HOST:localhost}:${NACOS_SERVER_PORT:8848}
-        port: ${spring.grpc.server.port:24335}
+        port: ${server.port:23336}
         username: ${NACOS_USERNAME:nacos}
         password: ${NACOS_PASSWORD:nacos}
         namespace: ${NACOS_NAMESPACE:public}
@@ -32,3 +34,9 @@ spring:
         namespace: ${NACOS_NAMESPACE:public}
         group: ${NACOS_GROUP:DEFAULT_GROUP}
         file-extension: ${NACOS_FILE_EXTENSION:yaml}
+logging:
+  level:
+    root: info
+    com.zeeyeh.quyvera: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %highlight(%-5level) [plugin: %X{pluginId:-MAIN}] [%thread] %cyan(%logger{50}) - %msg%n"
