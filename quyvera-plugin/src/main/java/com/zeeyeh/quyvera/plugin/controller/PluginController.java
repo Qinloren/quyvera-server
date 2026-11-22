@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.plugin.controller;
 
-import com.zeeyeh.common.plugin.annotations.PluginEvent;
-import com.zeeyeh.common.plugin.annotations.PluginParam;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.dto.PluginInstallDto;
 import com.zeeyeh.quyvera.plugin.sdk.event.plugin.*;
 import com.zeeyeh.quyvera.plugin.service.PluginService;
@@ -30,13 +30,12 @@ public class PluginController {
     @PluginEvent(
             value = PluginInstallPreEvent.class,
             params = {
-                    @PluginParam(name = "dto", mode = PluginParam.Mode.BEAN),
-                    @PluginParam(name = "file", mode = PluginParam.Mode.PROPERTY)
+                    @PluginParam(name = "dto", mode = PluginParam.Mode.BEAN)
             }
     )
     @PluginEvent(value = PluginInstallPostEvent.class, phase = PluginEvent.Phase.POST)
-    public PluginVo install(@ModelAttribute PluginInstallDto dto, @RequestPart("file") MultipartFile file) {
-        return pluginService.installPlugin(dto, file);
+    public PluginVo install(@ModelAttribute("dto") PluginInstallDto dto) {
+        return pluginService.installPlugin(dto, dto.getFile());
     }
 
     @PostMapping("/enable")
