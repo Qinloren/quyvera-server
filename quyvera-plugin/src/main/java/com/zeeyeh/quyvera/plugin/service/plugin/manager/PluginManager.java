@@ -1,13 +1,17 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.manager;
 
-import com.zeeyeh.quyvera.plugin.sdk.AbstractPlugin;
+import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.enums.PluginState;
 import com.zeeyeh.quyvera.plugin.service.plugin.event.PluginEventRegistry;
+import com.zeeyeh.quyvera.plugin.service.plugin.extensions.PluginExtensionRegistryBinding;
+import com.zeeyeh.quyvera.plugin.service.plugin.http.PluginHttpRegistryImpl;
 import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginLoader;
+import com.zeeyeh.quyvera.plugin.service.plugin.logging.PluginMdc;
 import com.zeeyeh.quyvera.plugin.service.plugin.runtime.PluginRuntime;
 import com.zeeyeh.quyvera.plugin.service.plugin.service.PluginServiceInvokerFactory;
 import org.jspecify.annotations.NonNull;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 import java.util.concurrent.locks.ReentrantLock;
@@ -17,6 +21,7 @@ import java.util.concurrent.locks.ReentrantLock;
  * @author Qinloren
  * @date 2026/11/15 14:57
  */
+@Component
 public final class PluginManager {
 
     /**
@@ -40,6 +45,8 @@ public final class PluginManager {
     private final PluginLoader pluginLoader;
 
     private final PluginServiceInvokerFactory serviceInvokerFactory;
+    private final PluginExtensionManager extensionManager;
+    private final PluginHttpRouteManager httpRouteManager;
 
     /**
      * 正常运行的插件。
@@ -62,11 +69,18 @@ public final class PluginManager {
      */
     private final Map<String, PluginEventRegistry> eventRegistries =
             new LinkedHashMap<>();
+    /**
+     * 插件对应的 HTTP 注册器。
+     */
+    private final Map<String, PluginHttpRegistryImpl> httpRegistries =
+            new LinkedHashMap<>();
 
     public PluginManager(
             PluginLoader pluginLoader,
             EventManager eventManager,
-            PluginServiceInvokerFactory serviceInvokerFactory
+            PluginServiceInvokerFactory serviceInvokerFactory,
+            PluginExtensionManager extensionManager,
+            PluginHttpRouteManager httpRouteManager
     ) {
         this.pluginLoader = Objects.requireNonNull(
                 pluginLoader,
@@ -81,6 +95,16 @@ public final class PluginManager {
         this.serviceInvokerFactory = Objects.requireNonNull(
                 serviceInvokerFactory,
                 "serviceInvokerFactory"
+        );
+
+        this.extensionManager = Objects.requireNonNull(
+                extensionManager,
+                "extensionManager"
+        );
+
+        this.httpRouteManager = Objects.requireNonNull(
+                httpRouteManager,
+                "httpRouteManager"
         );
     }
 
@@ -111,6 +135,12 @@ public final class PluginManager {
                 if (!eventRegistries.isEmpty()) {
                     throw new IllegalStateException(
                             "插件管理器状态异常：存在未清理的事件注册器"
+                    );
+                }
+
+                if (!httpRegistries.isEmpty()) {
+                    throw new IllegalStateException(
+                            "插件管理器状态异常：存在未清理的 HTTP 注册器"
                     );
                 }
 
@@ -156,6 +186,7 @@ public final class PluginManager {
                 // 第一阶段：为所有插件绑定独立事件注册器。
                 for (PluginRuntime runtime : runtimes.values()) {
                     attachEventRegistry(runtime);
+                    attachHttpRegistry(runtime);
                 }
 
                 // 第二阶段：初始化所有插件。
@@ -169,6 +200,7 @@ public final class PluginManager {
                     );
 
                     runtime.getPlugin().attachServiceInvoker(serviceInvokerFactory.create(runtime.getName()));
+                    runtime.getPlugin().attachExtensionRegistry(new PluginExtensionRegistryBinding(runtime.getName(), extensionManager));
 
                     /*
                      * 在调用 init() 之前记录。
@@ -176,7 +208,8 @@ public final class PluginManager {
                      */
                     lifecycleStarted.add(pluginName);
 
-                    runtime.getPlugin().init();
+//                    runtime.getPlugin().init();
+                    PluginMdc.run(runtime.getName(), runtime.getPlugin()::init);
 
                     transition(
                             runtime,
@@ -193,7 +226,8 @@ public final class PluginManager {
                             PluginState.LOADING
                     );
 
-                    runtime.getPlugin().load();
+//                    runtime.getPlugin().load();
+                    PluginMdc.run(runtime.getName(), runtime.getPlugin()::load);
 
                     transition(
                             runtime,
@@ -273,6 +307,7 @@ public final class PluginManager {
 
             try {
                 attachEventRegistry(runtime);
+                attachHttpRegistry(runtime);
 
                 transition(
                         runtime,
@@ -280,13 +315,13 @@ public final class PluginManager {
                         PluginState.INITIALIZING
                 );
 
-                runtime.getPlugin().attachServiceInvoker(
-                        serviceInvokerFactory.create(runtime.getName())
-                );
+                runtime.getPlugin().attachServiceInvoker(serviceInvokerFactory.create(runtime.getName()));
+                runtime.getPlugin().attachExtensionRegistry(new PluginExtensionRegistryBinding(runtime.getName(), extensionManager));
 
                 lifecycleStarted = true;
 
-                runtime.getPlugin().init();
+//                runtime.getPlugin().init();
+                PluginMdc.run(runtime.getName(), runtime.getPlugin()::init);
 
                 transition(
                         runtime,
@@ -300,7 +335,8 @@ public final class PluginManager {
                         PluginState.LOADING
                 );
 
-                runtime.getPlugin().load();
+//                runtime.getPlugin().load();
+                PluginMdc.run(runtime.getName(), runtime.getPlugin()::load);
 
                 transition(
                         runtime,
@@ -366,6 +402,13 @@ public final class PluginManager {
             if (failedPlugins.containsKey(pluginName)) {
                 throw new IllegalStateException(
                         "插件之前存在清理失败的运行时，无法重新加载: "
+                                + pluginName
+                );
+            }
+
+            if (eventRegistries.containsKey(pluginName)) {
+                throw new IllegalStateException(
+                        "插件之前存在未清理的事件注册器: "
                                 + pluginName
                 );
             }
@@ -558,6 +601,61 @@ public final class PluginManager {
     }
 
     /**
+     * 绑定插件 HTTP 注册器。
+     */
+    private void attachHttpRegistry(PluginRuntime runtime) {
+        String pluginName = runtime.getName();
+
+        PluginHttpRegistryImpl registry =
+                new PluginHttpRegistryImpl(
+                        pluginName,
+                        httpRouteManager
+                );
+        synchronized (stateLock) {
+            if (httpRegistries.containsKey(pluginName)) {
+                throw new IllegalStateException(
+                        "插件 HTTP 注册器已经存在: " + pluginName
+                );
+            }
+            /*
+             * 先保存引用，再执行注入。
+             * 即使注入失败，也可以通过统一清理流程清理。
+             */
+            httpRegistries.put(pluginName, registry);
+        }
+        try {
+            runtime.getPlugin().attachHttpRegistry(registry);
+        } catch (RuntimeException | Error cause) {
+            try {
+                closeHttpRegistry(pluginName);
+            } catch (Throwable cleanupException) {
+                addSuppressedSafely(cause, cleanupException);
+            }
+            throw cause;
+        }
+    }
+
+    /**
+     * 关闭指定插件的 HTTP 注册器。
+     */
+    private void closeHttpRegistry(String pluginName) {
+        PluginHttpRegistryImpl registry;
+        synchronized (stateLock) {
+            registry = httpRegistries.get(pluginName);
+        }
+        if (registry == null) {
+            return;
+        }
+        /*
+         * 先清除插件注册的所有 HTTP 路由。
+         */
+        registry.unregisterAll();
+        synchronized (stateLock) {
+            httpRegistries.remove(pluginName, registry);
+        }
+    }
+
+    /**
      * 激活指定插件的事件注册器。
      */
     private void activateEventRegistry(String pluginName) {
@@ -724,7 +822,25 @@ public final class PluginManager {
         }
 
         /*
-         * 第二步：执行插件生命周期卸载回调。
+         * 第二步：清理 HTTP 路由。
+         *
+         * 如果 HTTP 路由清理失败，不能继续关闭 ClassLoader，
+         * 避免仍然存在的路由持有已关闭的插件代码。
+         */
+        try {
+            closeHttpRegistry(runtime.getName());
+        } catch (Throwable cleanupException) {
+            cleanupFailed = true;
+            addSuppressedSafely(
+                    originalCause,
+                    cleanupException
+            );
+            runtime.markFailed();
+            return true;
+        }
+
+        /*
+         * 第三步：执行插件生命周期卸载回调。
          */
         if (lifecycleStarted) {
             try {
@@ -741,7 +857,7 @@ public final class PluginManager {
         }
 
         /*
-         * 第三步：关闭 ClassLoader。
+         * 第四步：关闭 ClassLoader。
          *
          * 即使 unload() 抛出异常，
          * 由于事件监听器已经全部退出，仍然可以关闭 ClassLoader。
@@ -846,16 +962,35 @@ public final class PluginManager {
             return;
         }
 
+        // 清除插件 HTTP 路由，防止卸载后仍然能够访问。
+        try {
+            closeHttpRegistry(runtime.getName());
+
+        } catch (Throwable exception) {
+            runtime.markFailed();
+
+            rethrow(
+                    exception,
+                    "插件 HTTP 注册器关闭失败: " + runtime.getName()
+            );
+
+            return;
+        }
+
+        extensionManager.closePlugin(runtime.getName());
+
         /*
          * 第三步：执行插件 unload()。
          */
         try {
-            runtime.getPlugin().unload();
+//            runtime.getPlugin().unload();
+            PluginMdc.run(runtime.getName(), runtime.getPlugin()::unload);
 
         } catch (Throwable exception) {
             failure = exception;
         }
 
+        extensionManager.unregisterPlugin(runtime.getName());
         /*
          * 第四步：关闭 ClassLoader。
          *
@@ -939,7 +1074,8 @@ public final class PluginManager {
                     );
                 }
 
-                runtime.getPlugin().unload();
+//                runtime.getPlugin().unload();
+                PluginMdc.run(runtime.getName(), runtime.getPlugin()::unload);
             }
         }
     }
