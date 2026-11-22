@@ -2,7 +2,6 @@ package com.zeeyeh.quyvera.auth.service.impl;
 
 import com.alibaba.fastjson2.JSON;
 import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
-import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.auth.service.AuthService;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;

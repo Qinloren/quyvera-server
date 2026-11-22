@@ -1,6 +1,5 @@
 package com.zeeyeh.quyvera.auth.controller;
 
-import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.auth.service.AuthService;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
@@ -10,7 +9,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * @author Qinloren
