@@ -20,21 +20,37 @@
 
     <dependencies>
         <dependency>
-            <groupId>com.zeeyeh</groupId>
-            <artifactId>quyvera-common-auth</artifactId>
-            <version>${quyvera-common-auth.version}</version>
-        </dependency>
-        <dependency>
             <groupId>com.alibaba.fastjson2</groupId>
             <artifactId>fastjson2</artifactId>
         </dependency>
         <dependency>
             <groupId>org.slf4j</groupId>
             <artifactId>slf4j-api</artifactId>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.springframework</groupId>
             <artifactId>spring-web</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>com.zeeyeh</groupId>
+            <artifactId>quyvera-common-core</artifactId>
+            <version>${quyvera-common-core.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>de.marhali</groupId>
+            <artifactId>json5-java</artifactId>
         </dependency>
     </dependencies>
 </project>

@@ -34,7 +34,10 @@ public class UnifiedExceptionHandler {
     public Result<Void> handleBusinessException(BusinessExceptions e, HttpServletRequest request) {
         log.error("请求地址: {}{}", request.getRequestURI(), e.getDetailMessage());
         Integer code = e.getCode();
-        String message = MessageUtil.translate(messageSource, e.getMessage());
+        String message = e.getMessage();
+        if (e.isTranslated()) {
+            message = MessageUtil.translate(messageSource, e.getMessage());
+        }
         return ObjectUtil.isNotNull(code) ? Result.any(code, message, null) : Result.error(message);
     }
 

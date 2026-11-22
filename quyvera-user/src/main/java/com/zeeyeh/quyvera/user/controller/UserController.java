@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.user.controller;
 
-import com.zeeyeh.common.plugin.annotations.PluginEvent;
-import com.zeeyeh.common.plugin.annotations.PluginParam;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.*;
 import com.zeeyeh.quyvera.user.dto.*;
@@ -11,8 +11,6 @@ import com.zeeyeh.quyvera.user.service.UserService;
 import com.zeeyeh.quyvera.user.vo.UserBanVo;
 import com.zeeyeh.quyvera.user.vo.UserProfileVo;
 import com.zeeyeh.quyvera.user.vo.UserVo;
-import org.springframework.security.core.parameters.P;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 /**
