@@ -4,6 +4,7 @@ import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Listener;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import com.zeeyeh.quyvera.plugin.service.plugin.event.RegisteredListener;
+import com.zeeyeh.quyvera.plugin.service.plugin.logging.PluginMdc;
 import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
@@ -46,7 +47,7 @@ public final class EventManager {
 
     /**
      * 当前线程的事件回调嵌套深度。
-     *
+     * <p>
      * 使用 ThreadLocal 支持事件回调中再次触发同步事件。
      */
     private final ThreadLocal<Integer> dispatchDepth = new ThreadLocal<>();
