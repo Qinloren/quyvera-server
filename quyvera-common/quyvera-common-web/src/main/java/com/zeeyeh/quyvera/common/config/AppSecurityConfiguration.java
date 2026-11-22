@@ -32,19 +32,9 @@ import java.util.List;
 public class AppSecurityConfiguration {
 
     private final AppSecurityProperties properties;
-//    @Value("${app.token.secret}")
-//    private String secret;
-//    @Value("${app.token.expire}")
-//    private int expire;
 
     public AppSecurityConfiguration(AppSecurityProperties properties) {
         this.properties = properties;
-    }
-
-    @Bean
-    @ConditionalOnMissingBean(PasswordEncoder.class)
-    public static PasswordEncoder passwordEncoder() {
-        return new BCryptPasswordEncoder();
     }
 
     @Bean
