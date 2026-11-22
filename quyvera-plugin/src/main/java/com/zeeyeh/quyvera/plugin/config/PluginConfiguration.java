@@ -1,12 +1,7 @@
 package com.zeeyeh.quyvera.plugin.config;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.config.PluginMetaLoader;
-import com.zeeyeh.quyvera.plugin.service.plugin.dependency.PluginDependencyManager;
 import com.zeeyeh.quyvera.plugin.service.plugin.library.MavenLibraryResolver;
-import com.zeeyeh.quyvera.plugin.service.plugin.library.PluginLibraryResolver;
-import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginLoader;
 import com.zeeyeh.quyvera.plugin.service.plugin.manager.EventManager;
-import com.zeeyeh.quyvera.plugin.service.plugin.manager.PluginManager;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
@@ -47,22 +42,18 @@ public class PluginConfiguration {
     }
 
     @Bean
-    public MavenLibraryResolver libraryResolver(@Value("${app.plugin.maven-repository}") String repository) {
+    public MavenLibraryResolver libraryResolver(@Value("${app.plugin.maven-folder}") String repository) {
         return new MavenLibraryResolver(Path.of(repository));
     }
 
-    @Bean
-    public PluginDependencyManager dependencyManager() {
-        return new PluginDependencyManager();
-    }
+//    @Bean
+//    public PluginLoader pluginLoader(PluginDependencyManager dependencyManager, PluginLibraryResolver pluginLibraryResolver) {
+//        return new PluginLoader(dependencyManager, pluginLibraryResolver);
+//    }
 
-    @Bean
-    public PluginLoader pluginLoader(PluginDependencyManager dependencyManager, PluginLibraryResolver pluginLibraryResolver) {
-        return new PluginLoader(dependencyManager, pluginLibraryResolver);
-    }
 
-    @Bean
-    public PluginManager pluginManager(PluginLoader pluginLoader, EventManager eventManager) {
-        return new PluginManager(pluginLoader, eventManager);
-    }
+//    @Bean
+//    public PluginManager pluginManager(PluginLoader pluginLoader, EventManager eventManager, PluginServiceInvokerFactory pluginServiceInvokerFactory, PluginExtensionManager extensionManager) {
+//        return new PluginManager(pluginLoader, eventManager, pluginServiceInvokerFactory, extensionManager);
+//    }
 }
