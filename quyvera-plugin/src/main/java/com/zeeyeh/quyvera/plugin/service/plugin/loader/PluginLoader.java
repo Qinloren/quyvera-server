@@ -1,11 +1,12 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.loader;
 
-import com.zeeyeh.quyvera.plugin.sdk.AbstractPlugin;
+import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.InvalidPluginException;
 import com.zeeyeh.quyvera.plugin.service.plugin.dependency.PluginDependencyManager;
 import com.zeeyeh.quyvera.plugin.service.plugin.library.PluginLibraryResolver;
 import com.zeeyeh.quyvera.plugin.service.plugin.runtime.PluginRuntime;
+import org.springframework.stereotype.Component;
 
 import java.io.File;
 import java.io.IOException;
@@ -20,6 +21,7 @@ import java.util.*;
  * @author Qinloren
  * @date 2026/11/15 14:20
  */
+@Component
 public final class PluginLoader {
     private final PluginDependencyManager dependencyManager;
     private final PluginLibraryResolver libraryResolver;
