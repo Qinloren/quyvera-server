@@ -4,6 +4,8 @@ import cn.hutool.core.text.StrFormatter;
 import com.zeeyeh.quyvera.common.core.constant.ErrorCode;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.io.Serial;
 import java.util.Map;
@@ -17,6 +19,10 @@ public class BusinessExceptions extends RuntimeException {
 
     @Serial
     private static final long serialVersionUID = 1L;
+
+    @Getter
+    @Setter
+    private boolean translated = true;
 
     private Integer code;
 
