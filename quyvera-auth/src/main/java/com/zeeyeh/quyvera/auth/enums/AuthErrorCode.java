@@ -13,6 +13,7 @@ import lombok.Getter;
 @AllArgsConstructor
 public enum AuthErrorCode implements ErrorCode {
     AUTH_NOT_SUPPORTED_STRATEGY_ERROR(32001, "error.auth.not.supported.strategy"),
+    AUTH_FAILURE(32002, "error.auth.failure"),
     ;
     private final Integer code;
     private final String key;
