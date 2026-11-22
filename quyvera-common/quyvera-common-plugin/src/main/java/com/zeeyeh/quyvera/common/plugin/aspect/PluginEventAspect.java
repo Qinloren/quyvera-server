@@ -1,9 +1,9 @@
-package com.zeeyeh.common.plugin.aspect;
+package com.zeeyeh.quyvera.common.plugin.aspect;
 
-import com.zeeyeh.common.plugin.annotations.PluginEvent;
-import com.zeeyeh.common.plugin.annotations.PluginParam;
-import com.zeeyeh.common.plugin.exceptions.PluginEventVetoException;
-import com.zeeyeh.common.plugin.publisher.PluginEventPublisher;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
+import com.zeeyeh.quyvera.common.plugin.exceptions.PluginEventVetoException;
+import com.zeeyeh.quyvera.common.plugin.publisher.PluginEventPublisher;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import lombok.RequiredArgsConstructor;
@@ -19,6 +19,7 @@ import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.BeanWrapper;
 import org.springframework.beans.BeanWrapperImpl;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.Order;
@@ -58,9 +59,10 @@ import java.util.UUID;
  */
 @Slf4j
 @Aspect
-@Order(Ordered.HIGHEST_PRECEDENCE + 100)
+//@Order(Ordered.HIGHEST_PRECEDENCE + 100)
 @Component
 @RequiredArgsConstructor
+@ConditionalOnBean(PluginEventPublisher.class)
 public class PluginEventAspect {
 
     private static final String[] EXCLUDED_PROPERTIES = {
@@ -71,8 +73,8 @@ public class PluginEventAspect {
     private final PluginEventPublisher eventPublisher;
 
     @Pointcut(
-            "@annotation(com.zeeyeh.common.plugin.annotations.PluginEvent) " +
-                    "|| @annotation(com.zeeyeh.common.plugin.annotations.PluginEvents)"
+            "@annotation(com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent) " +
+                    "|| @annotation(com.zeeyeh.quyvera.common.plugin.annotations.PluginEvents)"
     )
     public void pluginEventPointcut() {
     }
@@ -318,7 +320,8 @@ public class PluginEventAspect {
 
             String name = configured.name();
 
-            if (!StringUtils.isBlank(name)) {
+//            if (!StringUtils.isBlank(name)) {
+            if (StringUtils.isBlank(name)) {
                 throw new IllegalArgumentException(
                         "@PluginEvent 的参数名称不能为空：" + method
                 );

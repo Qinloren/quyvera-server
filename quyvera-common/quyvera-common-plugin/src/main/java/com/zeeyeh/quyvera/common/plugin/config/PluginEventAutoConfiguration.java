@@ -1,12 +1,11 @@
-package com.zeeyeh.common.plugin.config;
+package com.zeeyeh.quyvera.common.plugin.config;
 
-import com.zeeyeh.common.plugin.aspect.PluginEventAspect;
-import com.zeeyeh.common.plugin.publisher.PluginEventPublisher;
+import com.zeeyeh.quyvera.common.plugin.aspect.PluginEventAspect;
+import com.zeeyeh.quyvera.common.plugin.publisher.PluginEventPublisher;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.EnableAspectJAutoProxy;
-import org.springframework.context.annotation.Import;
 
 /**
  * 插件事件自动配置

@@ -1,4 +1,4 @@
-package com.zeeyeh.common.plugin.annotations;
+package com.zeeyeh.quyvera.common.plugin.annotations;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 

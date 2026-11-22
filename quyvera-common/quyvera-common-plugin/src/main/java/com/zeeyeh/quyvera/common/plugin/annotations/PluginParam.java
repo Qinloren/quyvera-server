@@ -1,4 +1,4 @@
-package com.zeeyeh.common.plugin.annotations;
+package com.zeeyeh.quyvera.common.plugin.annotations;
 
 import java.lang.annotation.Documented;
 import java.lang.annotation.Retention;

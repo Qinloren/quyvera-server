@@ -1,4 +1,4 @@
-package com.zeeyeh.common.plugin.exceptions;
+package com.zeeyeh.quyvera.common.plugin.exceptions;
 
 /**
  * 事件被取消异常
