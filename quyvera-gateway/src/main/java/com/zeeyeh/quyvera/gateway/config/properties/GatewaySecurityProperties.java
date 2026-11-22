@@ -12,7 +12,7 @@ import java.util.List;
  * @date 2026/10/20 19:53
  */
 @Data
-@ConfigurationProperties(prefix = "app.gateway")
+@ConfigurationProperties(prefix = "app.security")
 public class GatewaySecurityProperties {
     private List<String> whitelist = new ArrayList<>();
 }
