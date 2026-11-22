@@ -1,6 +1,6 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.event;
 
-import com.zeeyeh.common.plugin.publisher.PluginEventPublisher;
+import com.zeeyeh.quyvera.common.plugin.publisher.PluginEventPublisher;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.service.plugin.manager.EventManager;
 import lombok.RequiredArgsConstructor;

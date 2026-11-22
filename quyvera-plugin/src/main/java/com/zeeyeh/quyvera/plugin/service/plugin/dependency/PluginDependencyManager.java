@@ -3,6 +3,7 @@ package com.zeeyeh.quyvera.plugin.service.plugin.dependency;
 import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.InvalidPluginException;
 import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginClassLoader;
+import org.springframework.stereotype.Component;
 
 import java.util.*;
 
@@ -27,6 +28,7 @@ import java.util.*;
  * @author Qinloren
  * @date 2026/11/15 11:29
  */
+@Component
 public final class PluginDependencyManager {
 
     /**
