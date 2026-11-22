@@ -4,9 +4,11 @@ import cn.hutool.core.lang.Snowflake;
 import com.baomidou.mybatisplus.core.metadata.OrderItem;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
+import com.zeeyeh.quyvera.common.config.AppSecurityConfiguration;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
+import com.zeeyeh.quyvera.plugin.sdk.service.PluginApi;
 import com.zeeyeh.quyvera.user.convert.UserConvert;
 import com.zeeyeh.quyvera.user.domain.User;
 import com.zeeyeh.quyvera.user.dto.UserCreateDto;
@@ -45,12 +47,15 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         this.userProfileService = userProfileService;
     }
 
+    @PluginApi(value = "user.createUser", params = {"dto"})
     @Override
     public UserVo createUser(UserCreateDto dto) {
         BusinessAsserts.check(!this.isUsernameAvailable(dto.getUsername()), UserErrorCode.USERNAME_EXIST);
         BusinessAsserts.check(!this.isEmailAvailable(dto.getEmail()), UserErrorCode.EMAIL_EXIST);
         BusinessAsserts.check(!this.isPhoneAvailable(dto.getPhone()), UserErrorCode.PHONE_EXIST);
         User user = userConvert.toEntity(dto);
+        String encoded = passwordEncoder.encode(user.getPassword());
+        user.setPassword(encoded);
         user.setCreateTime(LocalDateTime.now());
         user.setUpdateTime(LocalDateTime.now());
         user.setId(snowflake.nextId());
@@ -71,6 +76,8 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userConvert.toVo(user);
     }
 
+
+    @PluginApi(value = "user.updateUser", params = {"userId", "dto"})
     @Override
     public UserVo updateUser(Long userId, UserUpdateDto dto) {
         User user = this.getById(userId);
@@ -89,12 +96,14 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userConvert.toVo(user);
     }
 
+    @PluginApi(value = "user.getUserById", params = {"userId"})
     @Override
     public UserVo getUserById(Long userId) {
         User user = this.getById(userId);
         return userConvert.toVo(user);
     }
 
+    @PluginApi(value = "user.getUserByUsername", params = {"username"})
     @Override
     public UserVo getUserByUsername(String username) {
         User user = this.lambdaQuery()
@@ -104,6 +113,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userConvert.toVo(user);
     }
 
+    @PluginApi(value = "user.getUserByPhone", params = {"phone"})
     @Override
     public UserVo getUserByPhone(String phone) {
         User user = this.lambdaQuery()
@@ -113,6 +123,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userConvert.toVo(user);
     }
 
+    @PluginApi(value = "user.getUserByEmail", params = {"email"})
     @Override
     public UserVo getUserByEmail(String email) {
         User user = this.lambdaQuery()
@@ -122,11 +133,13 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return userConvert.toVo(user);
     }
 
+    @PluginApi(value = "user.listUserByIds", params = {"userIds"})
     @Override
     public List<UserVo> listUserByIds(Collection<Long> userIds) {
         return userConvert.toVoList(this.listByIds(userIds));
     }
 
+    @PluginApi(value = "user.pageQuery", params = {"dto"})
     @Override
     public PageResult<UserVo> pageQuery(UserPageQueryDto dto) {
         int pageNumber = Math.max(0, dto.getPage() - 1);
@@ -161,6 +174,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         );
     }
 
+    @PluginApi(value = "user.verifyPassword", params = {"userId", "password"})
     @Override
     public boolean verifyPassword(Long userId, String password) {
         User user = this.getById(userId);
@@ -168,6 +182,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         return passwordEncoder.matches(password, user.getPassword());
     }
 
+    @PluginApi(value = "user.updatePassword", params = {"userId", "oldPassword", "newPassword"})
     @Override
     public void updatePassword(Long userId, String oldPassword, String newPassword) {
         User user = this.getById(userId);
@@ -179,6 +194,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         this.updateById(user);
     }
 
+    @PluginApi(value = "user.updateLastLogin", params = {"userId", "loginIp"})
     @Override
     public void updateLastLogin(Long userId, String loginIp) {
         BusinessAsserts.check(this.getById(userId) == null, UserErrorCode.USER_NOT_EXIST);
@@ -192,6 +208,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
     }
 
+    @PluginApi(value = "user.updateStatus", params = {"userId", "status"})
     @Override
     public void updateStatus(Long userId, UserStatus status) {
         BusinessAsserts.check(this.getById(userId) == null, UserErrorCode.USER_NOT_EXIST);
@@ -204,6 +221,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
         }
     }
 
+    @PluginApi(value = "user.isUsernameAvailable", params = {"username"})
     @Override
     public boolean isUsernameAvailable(String username) {
         return !this.lambdaQuery()
@@ -211,6 +229,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .exists();
     }
 
+    @PluginApi(value = "user.isPhoneAvailable", params = {"phone"})
     @Override
     public boolean isPhoneAvailable(String phone) {
         return !this.lambdaQuery()
@@ -218,6 +237,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .exists();
     }
 
+    @PluginApi(value = "user.isEmailAvailable", params = {"email"})
     @Override
     public boolean isEmailAvailable(String email) {
         return !this.lambdaQuery()
