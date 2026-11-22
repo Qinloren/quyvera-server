@@ -1,12 +1,18 @@
-package com.zeeyeh.quyvera.plugin.sdk;
+package com.zeeyeh.quyvera.plugin.sdk.plugin;
 
 import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.EventRegistry;
+import com.zeeyeh.quyvera.plugin.sdk.extension.PluginExtensionRegistry;
+import com.zeeyeh.quyvera.plugin.sdk.http.PluginHttpRegistry;
 import com.zeeyeh.quyvera.plugin.sdk.service.PluginServiceInvoker;
 import lombok.Data;
 
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.lang.reflect.Type;
+import java.net.URL;
 import java.util.*;
 
 /**
@@ -30,6 +36,8 @@ public abstract class AbstractPlugin {
     private EventRegistry eventRegistry;
     private PluginServiceInvoker serviceRegistry;
     private PluginServiceInvoker serviceInvoker;
+    private PluginExtensionRegistry extensionRegistry;
+    private PluginHttpRegistry httpRegistry;
 
     public AbstractPlugin(File runtimeFolder) {
         this.runtimeFolder = runtimeFolder;
@@ -120,6 +128,46 @@ public abstract class AbstractPlugin {
      */
     public abstract void unload();
 
+    /**
+     * 获取资源读取流
+     * @param path 资源路径
+     * @return 资源读取流
+     */
+    public InputStream getResource(String path) {
+        InputStream inputStream = getClass().getClassLoader().getResourceAsStream(path);
+        if (inputStream == null) {
+            throw new IllegalArgumentException("插件资源 %s 不存在".formatted(path));
+        }
+        return inputStream;
+    }
+
+    /**
+     * 获取资源url
+     * @param path 资源路径
+     * @return 资源url
+     */
+    public URL getResourceUrl(String path) {
+        URL url = getClass().getClassLoader().getResource(path);
+        if (url == null) {
+            throw new IllegalArgumentException("插件资源 %s 不存在".formatted(path));
+        }
+        return url;
+    }
+
+    /**
+     * 获取资源url列表
+     * @param path 资源路径
+     * @return 资源url列表
+     * @throws IOException 读取失败
+     */
+    public Enumeration<URL> getResourceUrls(String path) throws IOException {
+        Enumeration<URL> urls = getClass().getClassLoader().getResources(path);
+        if (urls == null) {
+            throw new IllegalArgumentException("插件资源 %s 不存在".formatted(path));
+        }
+        return urls;
+    }
+
     @Override
     public String toString() {
         return pluginMeta == null ? pluginName() : pluginMeta.getFullName();
@@ -147,14 +195,75 @@ public abstract class AbstractPlugin {
         this.serviceInvoker = serviceInvoker;
     }
 
-    protected final Object invoke(String api, Map<String, Object> params) {
+    public final <T> T invoke(String api, Map<String, Object> params, Type returnType) {
         if (serviceInvoker == null) {
             throw new IllegalStateException("插件服务调用器未注入");
         }
-        return serviceInvoker.invoke(api, params);
+        return serviceInvoker.invoke(api, params, returnType);
     }
 
-    protected final Object invoke(String api) {
-        return invoke(api, Map.of());
+    public final <T> T invoke(String api, Map<String, Object> params, Class<T> returnType) {
+        if (serviceInvoker == null) {
+            throw new IllegalStateException("插件服务调用器未注入");
+        }
+        return serviceInvoker.invoke(api, params, returnType);
+    }
+
+    public final Object invoke(String api, Type returnType) {
+        return invoke(api, Map.of(), returnType);
+    }
+
+    public final <T> T invoke(String api, Class<T> returnType) {
+        return invoke(api, Map.of(), returnType);
+    }
+
+    public final void attachExtensionRegistry(
+            PluginExtensionRegistry extensionRegistry
+    ) {
+        this.extensionRegistry = extensionRegistry;
+    }
+
+    protected final PluginExtensionRegistry extensions() {
+        if (extensionRegistry == null) {
+            throw new IllegalStateException("插件扩展注册器尚未初始化");
+        }
+
+        return extensionRegistry;
+    }
+    /**
+     * 注入插件 HTTP 路由注册器
+     *
+     * @param httpRegistry HTTP 路由注册器
+     */
+    public final void attachHttpRegistry(
+            PluginHttpRegistry httpRegistry
+    ) {
+        Objects.requireNonNull(
+                httpRegistry,
+                "httpRegistry"
+        );
+        if (this.httpRegistry != null) {
+            throw new IllegalStateException(
+                    "插件 %s HTTP 注册器重复绑定"
+                            .formatted(pluginName())
+            );
+        }
+        this.httpRegistry = httpRegistry;
+    }
+
+    /**
+     * 获取插件 HTTP 路由注册器
+     *
+     * @return HTTP 路由注册器
+     */
+    protected final PluginHttpRegistry http() {
+        if (httpRegistry == null) {
+            throw new IllegalStateException(
+                    "插件 %s HTTP 注册器尚未初始化"
+                            .formatted(pluginName())
+            );
+        }
+
+        return httpRegistry;
     }
 }
