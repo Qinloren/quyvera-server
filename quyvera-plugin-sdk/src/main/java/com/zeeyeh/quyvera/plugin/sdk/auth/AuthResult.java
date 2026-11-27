@@ -4,9 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
-
 /**
  * 认证结果
  * @author Qinloren
@@ -30,7 +27,5 @@ public class AuthResult {
     /**
      * 认证结果数据
      */
-    private Map<String, Object> params = new LinkedHashMap<>();
-
-
+    private AuthData data;
 }
