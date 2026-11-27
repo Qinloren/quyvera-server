@@ -57,7 +57,7 @@ public final class DevelopmentPluginServiceInvoker implements PluginServiceInvok
                 }
                 Object result = response.get("result");
                 if (result == null || returnType == null || returnType == Object.class) return (T) result;
-                return (T) JSON.parseObject(JSON.toJSONString(result), returnType);
+                return JSON.parseObject(JSON.toJSONString(result), returnType);
             }
         } catch (PluginServiceException e) {
             throw e;

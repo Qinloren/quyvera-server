@@ -1,10 +1,12 @@
 package com.zeeyeh.quyvera.auth.controller;
 
 import com.zeeyeh.quyvera.auth.service.AuthService;
+import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPostEvent;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPreEvent;
+import jakarta.servlet.http.HttpServletRequest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -39,7 +41,7 @@ public class AuthController {
             @PluginParam(name = "params", mode = PluginParam.Mode.PROPERTY)
     })
     @PluginEvent(value = AuthLoginPostEvent.class, phase = PluginEvent.Phase.POST)
-    public Map<String, Object> login(@RequestParam("type") String type, @RequestParam Map<String, Object> params) {
-        return authService.login(type, params);
+    public LoginVo login(@RequestParam("type") String type, @RequestParam Map<String, Object> params, HttpServletRequest request) {
+        return authService.login(type, params, request);
     }
 }

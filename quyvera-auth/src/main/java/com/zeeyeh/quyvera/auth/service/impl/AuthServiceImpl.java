@@ -1,20 +1,37 @@
 package com.zeeyeh.quyvera.auth.service.impl;
 
+import cn.hutool.core.util.IdUtil;
+import cn.hutool.extra.servlet.JakartaServletUtil;
+import cn.hutool.http.useragent.UserAgent;
+import cn.hutool.http.useragent.UserAgentUtil;
 import com.alibaba.fastjson2.JSON;
+import com.zeeyeh.quyvera.auth.config.properties.AppTokenProperties;
 import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
 import com.zeeyeh.quyvera.auth.service.AuthService;
+import com.zeeyeh.quyvera.auth.task.event.AuthCompletionEvent;
+import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
+import com.zeeyeh.quyvera.common.core.utils.TokenUtil;
 import com.zeeyeh.quyvera.common.plugin.client.PluginApiTemplate;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthRequest;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthResult;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthStrategy;
+import com.zeeyeh.quyvera.plugin.sdk.auth.*;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.PluginServiceException;
 import com.zeeyeh.quyvera.plugin.sdk.extension.PluginExtensionResult;
+import io.jsonwebtoken.JwtBuilder;
+import io.jsonwebtoken.JwtParser;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.script.DefaultRedisScript;
+import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 
-import java.util.Map;
+import java.nio.charset.StandardCharsets;
+import java.util.*;
 
 /**
  * @author Qinloren
@@ -24,9 +41,14 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class AuthServiceImpl implements AuthService {
     private final PluginApiTemplate pluginApiTemplate;
+    private final RedisTemplate<String, Object> redisTemplate;
+    private final ApplicationEventPublisher applicationEventPublisher;
+    private final AppTokenProperties appTokenProperties;
+    private final DefaultRedisScript<Long> cacheUserLoginSessionScript;
 
+    @SuppressWarnings("unchecked")
     @Override
-    public Map<String, Object> login(String type, Map<String, Object> params) {
+    public LoginVo login(String type, Map<String, Object> params, HttpServletRequest request) {
         AuthRequest authRequest = new AuthRequest(type, params);
         AuthResult authResult = callLoginStrategy(authRequest);
         BusinessAsserts.check(!authResult.isSuccess(), () -> {
@@ -34,7 +56,97 @@ public class AuthServiceImpl implements AuthService {
             businessExceptions.setTranslated(false);
             return businessExceptions;
         });
-        return authResult.getParams();
+        AuthData data = authResult.getData();
+        UserInfo userInfo = data.getUserInfo();
+        applicationEventPublisher.publishEvent(new AuthCompletionEvent(type, authResult, request));
+        BusinessAsserts.check(
+                !StringUtils.isBlank("accessToken") && !StringUtils.isBlank("refreshToken"),
+                AuthErrorCode.AUTH_FAILURE
+        );
+        String secretKey = appTokenProperties.getSecret();
+        int accessExpire = appTokenProperties.getAccessExpire();
+        int refreshExpire = appTokenProperties.getRefreshExpire();
+        boolean rememberMe = Boolean.parseBoolean(String.valueOf(params.getOrDefault("rememberMe", false)));
+        JwtBuilder accessTokenBuilder = TokenUtil.builder(secretKey, accessExpire).generateToken();
+        String sessionId = IdUtil.fastSimpleUUID();
+        accessTokenBuilder.claim("sid", sessionId);
+        String accessToken = accessTokenBuilder.compact();
+        String refreshToken = null;
+        if (rememberMe) {
+            JwtBuilder refreshTokenBuilder = TokenUtil.builder(secretKey, refreshExpire).generateToken();
+            refreshTokenBuilder.claim("sid", sessionId);
+            refreshToken = refreshTokenBuilder.compact();
+        }
+        Map<String, Object> detail = (Map<String, Object>) params.get("detail");
+        Long userId = Long.valueOf(String.valueOf(detail.getOrDefault("id", null)));
+        cacheToken(userId, rememberMe, sessionId, accessToken, refreshToken, request);
+        return new LoginVo(accessToken, refreshToken, userInfo);
+    }
+
+
+    private void cacheToken(Long userId, boolean rememberMe, String sessionId, String accessToken, String refreshToken, HttpServletRequest request) {
+        JwtParser jwtParser = Jwts.parser()
+                .verifyWith(Keys.hmacShaKeyFor(
+                        appTokenProperties.getSecret().getBytes(StandardCharsets.UTF_8)))
+                .build();
+        String accessId = jwtParser.parseSignedClaims(accessToken)
+                .getPayload().getId();
+        String accessTokenRedisKey = "quyvera:auth:{%s}:session:%s".formatted(userId, sessionId);
+        String accessTokenListRedisKey = "quyvera:auth:{%s}:sessions".formatted(userId);
+        Map<String, String> values = new HashMap<>();
+        values.put("accessId", accessId);
+        if (rememberMe && StringUtils.isNotBlank(refreshToken)) {
+            String refreshId = jwtParser.parseSignedClaims(refreshToken)
+                    .getPayload().getId();
+            values.put("refreshId", refreshId);
+        }
+        values.put("rememberMe", String.valueOf(rememberMe));
+        String ip = JakartaServletUtil.getClientIP(request);
+        values.put("ip", ip);
+        String deviceName = JakartaServletUtil.getHeader(request, "X-Device-Name", StandardCharsets.UTF_8);
+        values.put("deviceName", deviceName);
+        String deviceId = JakartaServletUtil.getHeader(request, "X-Device-Id", StandardCharsets.UTF_8);
+        values.put("deviceId", deviceId);
+        String deviceType = JakartaServletUtil.getHeader(request, "X-Device-Type", StandardCharsets.UTF_8);
+        values.put("deviceType", deviceType);
+        fillByUserAgent(values, request);
+        List<String> args = new ArrayList<>();
+        args.add(sessionId);
+        int expire = rememberMe ? appTokenProperties.getRefreshExpire() : appTokenProperties.getAccessExpire();
+        args.add(String.valueOf(expire));
+        values.forEach((key, value) -> {
+            args.add(key);
+            args.add(value);
+        });
+        Long result = redisTemplate.execute(
+                cacheUserLoginSessionScript,
+                List.of(accessTokenRedisKey, accessTokenListRedisKey),
+                args.toArray()
+        );
+        BusinessAsserts.check(!Objects.equals(result, 1L), AuthErrorCode.AUTH_FAILURE);
+    }
+
+    private void fillByUserAgent(Map<String, String> values, HttpServletRequest request) {
+        String userAgentString = JakartaServletUtil.getHeader(request, HttpHeaders.USER_AGENT, StandardCharsets.UTF_8);
+        if (StringUtils.isBlank(userAgentString)) {
+            return;
+        }
+        UserAgent userAgent = UserAgentUtil.parse(userAgentString);
+        if (userAgent == null) {
+            return;
+        }
+        if (userAgent.getBrowser() != null) {
+            String browserName = userAgent.getBrowser().getName();
+            values.put("browser", browserName);
+        }
+        if (userAgent.getOs() != null) {
+            String osName = userAgent.getOs().getName();
+            values.put("os", osName);
+        }
+        if (userAgent.getPlatform() != null) {
+            String platformName = userAgent.getPlatform().getName();
+            values.put("platform", platformName);
+        }
     }
 
     private AuthResult callLoginStrategy(AuthRequest authRequest) {

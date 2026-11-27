@@ -1,7 +1,9 @@
 package com.zeeyeh.quyvera.auth;
 
+import com.zeeyeh.quyvera.auth.config.properties.AppTokenProperties;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.boot.context.properties.EnableConfigurationProperties;
 
 /**
  * @author Qinloren
@@ -10,6 +12,9 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication(scanBasePackages = {
         "com.zeeyeh.quyvera.common",
         "com.zeeyeh.quyvera.auth"
+})
+@EnableConfigurationProperties(value = {
+        AppTokenProperties.class
 })
 public class AuthApplication {
 
