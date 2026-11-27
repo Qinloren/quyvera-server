@@ -4,6 +4,7 @@ import cn.hutool.core.date.DateUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
+import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
 import lombok.AllArgsConstructor;
@@ -33,7 +34,7 @@ public class TokenUtil {
      * 生成token
      * @return token字符串
      */
-    public String generateToken() {
+    public JwtBuilder generateToken() {
         Map<String, Object> map = new HashMap<>();
         int count = 5 + RandomUtil.randomInt(6);
         for (int i = 0; i < count; i++) {
@@ -53,7 +54,7 @@ public class TokenUtil {
      * @param map token内容
      * @return token字符串
      */
-    public String generateToken(Map<String, Object> map) {
+    public JwtBuilder generateToken(Map<String, Object> map) {
         return generateToken(RandomUtil.randomString(16), map);
     }
 
@@ -63,7 +64,7 @@ public class TokenUtil {
      * @param map token内容
      * @return token字符串
      */
-    public String generateToken(String userId, Map<String, Object> map) {
+    public JwtBuilder generateToken(String userId, Map<String, Object> map) {
         String subject = StrUtil.isEmpty(userId) ? RandomUtil.randomString(8) : userId;
         Map<String, Object> claims = new HashMap<>(map);
         SecretKey secretKey = Keys.hmacShaKeyFor(getSecret().getBytes(StandardCharsets.UTF_8));
@@ -74,8 +75,7 @@ public class TokenUtil {
                 .id(id)
                 .issuedAt(new Date())
                 .expiration(DateUtil.offsetSecond(new Date(), expire))
-                .signWith(secretKey)
-                .compact();
+                .signWith(secretKey);
     }
 
     /**
