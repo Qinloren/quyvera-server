@@ -55,6 +55,7 @@
         <spring-boot-grpc.version>1.0.3</spring-boot-grpc.version>
         <fastjson2.version>2.0.66</fastjson2.version>
         <json5-java.version>3.0.0</json5-java.version>
+        <ip2region.version>3.3.8</ip2region.version>
     </properties>
 
     <dependencyManagement>
@@ -168,6 +169,11 @@
                 <groupId>de.marhali</groupId>
                 <artifactId>json5-java</artifactId>
                 <version>${json5-java.version}</version>
+            </dependency>
+            <dependency>
+                <groupId>org.lionsoul</groupId>
+                <artifactId>ip2region</artifactId>
+                <version>${ip2region.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
