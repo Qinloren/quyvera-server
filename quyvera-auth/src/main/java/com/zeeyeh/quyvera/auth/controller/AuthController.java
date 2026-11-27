@@ -7,6 +7,7 @@ import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPostEvent;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPreEvent;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,15 +19,10 @@ import java.util.Map;
  */
 @RestController
 @RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthController {
 
     private final AuthService authService;
-    private final PasswordEncoder passwordEncoder;
-
-    public AuthController(AuthService authService, PasswordEncoder passwordEncoder) {
-        this.authService = authService;
-        this.passwordEncoder = passwordEncoder;
-    }
 
     /**
      * 登录
