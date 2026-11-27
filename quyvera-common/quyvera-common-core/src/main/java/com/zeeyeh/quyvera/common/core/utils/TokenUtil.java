@@ -1,6 +1,7 @@
 package com.zeeyeh.quyvera.common.core.utils;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.util.IdUtil;
 import cn.hutool.core.util.RandomUtil;
 import cn.hutool.core.util.StrUtil;
 import io.jsonwebtoken.Jwts;
@@ -63,12 +64,14 @@ public class TokenUtil {
      * @return token字符串
      */
     public String generateToken(String userId, Map<String, Object> map) {
-        String subject = StrUtil.isNotEmpty(userId) ? RandomUtil.randomString(8) : userId;
+        String subject = StrUtil.isEmpty(userId) ? RandomUtil.randomString(8) : userId;
         Map<String, Object> claims = new HashMap<>(map);
         SecretKey secretKey = Keys.hmacShaKeyFor(getSecret().getBytes(StandardCharsets.UTF_8));
+        String id = IdUtil.fastUUID();
         return Jwts.builder()
                 .claims(claims)
                 .subject(subject)
+                .id(id)
                 .issuedAt(new Date())
                 .expiration(DateUtil.offsetSecond(new Date(), expire))
                 .signWith(secretKey)
