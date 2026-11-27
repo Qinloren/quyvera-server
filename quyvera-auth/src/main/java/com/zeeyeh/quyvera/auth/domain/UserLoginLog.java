@@ -34,10 +34,10 @@ public class UserLoginLog implements Serializable {
     private Long userId;
 
     /**
-     * 登录方式：0=账号密码、1=手机验证码、2=邮箱验证码、3=第三方
+     * 登录方式
      */
     @TableField(value = "login_type")
-    private Integer loginType;
+    private String loginType;
 
     /**
      * 登录IP
@@ -58,10 +58,10 @@ public class UserLoginLog implements Serializable {
     private String device;
 
     /**
-     * 结果状态：0=成功、1=失败
+     * 结果状态：0=失败、1=成功
      */
     @TableField(value = "status")
-    private Integer status;
+    private Boolean status;
 
     /**
      * 失败原因
