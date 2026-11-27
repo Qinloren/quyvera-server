@@ -14,6 +14,7 @@ import lombok.Getter;
 public enum AuthErrorCode implements ErrorCode {
     AUTH_NOT_SUPPORTED_STRATEGY_ERROR(32001, "error.auth.not.supported.strategy"),
     AUTH_FAILURE(32002, "error.auth.failure"),
+    AUTH_LOGIN_TYPE_NOT_NULL(32003, "error.auth.not.null"),
     ;
     private final Integer code;
     private final String key;
