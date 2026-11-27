@@ -1,11 +1,8 @@
 package com.zeeyeh.quyvera.plugin.sdk.event.auth;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
-import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.util.LinkedHashMap;
 import java.util.Map;

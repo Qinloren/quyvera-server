@@ -6,7 +6,6 @@ import com.zeeyeh.quyvera.user.domain.UserBan;
 import com.zeeyeh.quyvera.user.dto.UserBanDto;
 import com.zeeyeh.quyvera.user.dto.UserBanPageQueryDto;
 import com.zeeyeh.quyvera.user.vo.UserBanVo;
-import com.zeeyeh.quyvera.user.vo.UserVo;
 
 import java.util.Collection;
 import java.util.List;

@@ -2,8 +2,8 @@ package com.zeeyeh.quyvera.plugin.maven.runtime;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;
-import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 
 import java.io.File;
 import java.net.URL;

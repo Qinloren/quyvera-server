@@ -4,12 +4,9 @@ import cn.hutool.core.io.resource.ClassPathResource;
 import org.lionsoul.ip2region.service.Config;
 import org.lionsoul.ip2region.service.ConfigBuilder;
 import org.lionsoul.ip2region.service.Ip2Region;
-import org.lionsoul.ip2region.xdb.Searcher;
-import org.lionsoul.ip2region.xdb.Version;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.util.FileCopyUtils;
 
 /**
  * @author Qinloren

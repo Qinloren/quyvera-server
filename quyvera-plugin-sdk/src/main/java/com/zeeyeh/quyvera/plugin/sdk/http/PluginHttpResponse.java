@@ -1,7 +1,5 @@
 package com.zeeyeh.quyvera.plugin.sdk.http;
 
-import com.sun.source.util.Plugin;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
 
 import java.util.Collections;

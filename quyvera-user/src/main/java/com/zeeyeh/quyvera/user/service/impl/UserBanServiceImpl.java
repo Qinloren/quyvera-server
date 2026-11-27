@@ -6,7 +6,6 @@ import com.baomidou.mybatisplus.extension.conditions.query.LambdaQueryChainWrapp
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.spring.service.impl.ServiceImpl;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
-import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
 import com.zeeyeh.quyvera.user.convert.UserBanConvert;
 import com.zeeyeh.quyvera.user.domain.UserBan;
@@ -14,8 +13,8 @@ import com.zeeyeh.quyvera.user.dto.UserBanDto;
 import com.zeeyeh.quyvera.user.dto.UserBanPageQueryDto;
 import com.zeeyeh.quyvera.user.enums.UserBanStatus;
 import com.zeeyeh.quyvera.user.enums.UserErrorCode;
-import com.zeeyeh.quyvera.user.service.UserBanService;
 import com.zeeyeh.quyvera.user.mapper.UserBanMapper;
+import com.zeeyeh.quyvera.user.service.UserBanService;
 import com.zeeyeh.quyvera.user.vo.UserBanVo;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;

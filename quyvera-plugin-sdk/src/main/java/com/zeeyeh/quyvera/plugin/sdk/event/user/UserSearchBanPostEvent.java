@@ -1,7 +1,6 @@
 package com.zeeyeh.quyvera.plugin.sdk.event.user;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
-import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserBanStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;

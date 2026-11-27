@@ -1,8 +1,8 @@
 package com.zeeyeh.quyvera.user.controller;
 
+import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
-import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.*;
 import com.zeeyeh.quyvera.user.dto.*;
 import com.zeeyeh.quyvera.user.service.UserBanService;

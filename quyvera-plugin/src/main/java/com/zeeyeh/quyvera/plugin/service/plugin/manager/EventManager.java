@@ -4,17 +4,10 @@ import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Listener;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import com.zeeyeh.quyvera.plugin.service.plugin.event.RegisteredListener;
-import com.zeeyeh.quyvera.plugin.service.plugin.logging.PluginMdc;
-import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.Executor;
-import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.locks.Condition;
-import java.util.concurrent.locks.ReentrantLock;
 
 /**
  * 事件管理器。AI生成

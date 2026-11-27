@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.plugin.mapper;
 
-import com.zeeyeh.quyvera.plugin.domain.Plugin;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeeyeh.quyvera.plugin.domain.Plugin;
 
 /**
  * 插件表 Mapper 接口

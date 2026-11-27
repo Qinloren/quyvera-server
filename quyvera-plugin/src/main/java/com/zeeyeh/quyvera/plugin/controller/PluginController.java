@@ -9,7 +9,6 @@ import com.zeeyeh.quyvera.plugin.vo.PluginVo;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 /**
  * 插件web接口

@@ -5,7 +5,6 @@ import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.List;

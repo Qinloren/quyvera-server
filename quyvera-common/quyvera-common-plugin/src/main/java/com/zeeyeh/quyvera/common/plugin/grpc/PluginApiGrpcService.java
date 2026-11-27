@@ -5,10 +5,9 @@ import com.zeeyeh.quyvera.plugin.api.v1.PluginApiRequest;
 import com.zeeyeh.quyvera.plugin.api.v1.PluginApiResponse;
 import com.zeeyeh.quyvera.plugin.api.v1.PluginApiServiceGrpc;
 import io.grpc.Status;
+import io.grpc.stub.StreamObserver;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.grpc.server.service.GrpcService;
-
-import io.grpc.stub.StreamObserver;
 
 /**
  * @author Qinloren

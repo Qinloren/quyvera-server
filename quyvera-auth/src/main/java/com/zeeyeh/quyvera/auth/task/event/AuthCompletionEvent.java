@@ -5,8 +5,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 
-import java.util.Map;
-
 /**
  * 认证完成事件
  * @author Qinloren

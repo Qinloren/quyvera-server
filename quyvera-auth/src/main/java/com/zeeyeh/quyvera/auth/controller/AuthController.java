@@ -8,7 +8,6 @@ import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPostEvent;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPreEvent;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;

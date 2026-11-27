@@ -2,8 +2,8 @@ package com.zeeyeh.quyvera.plugin.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
-import com.zeeyeh.quyvera.plugin.dto.PluginInstallDto;
 import com.zeeyeh.quyvera.plugin.domain.Plugin;
+import com.zeeyeh.quyvera.plugin.dto.PluginInstallDto;
 import com.zeeyeh.quyvera.plugin.dto.PluginPageQueryDto;
 import com.zeeyeh.quyvera.plugin.vo.PluginVo;
 import org.springframework.web.multipart.MultipartFile;

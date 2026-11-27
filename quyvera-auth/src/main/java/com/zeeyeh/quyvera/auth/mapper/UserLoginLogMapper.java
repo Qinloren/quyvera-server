@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.auth.mapper;
 
-import com.zeeyeh.quyvera.auth.domain.UserLoginLog;
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.zeeyeh.quyvera.auth.domain.UserLoginLog;
 import org.apache.ibatis.annotations.Mapper;
 
 /**

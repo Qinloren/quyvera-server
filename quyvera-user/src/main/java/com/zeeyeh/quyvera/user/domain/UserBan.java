@@ -3,13 +3,12 @@ package com.zeeyeh.quyvera.user.domain;
 import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableId;
 import com.baomidou.mybatisplus.annotation.TableName;
+import com.zeeyeh.quyvera.user.enums.UserBanStatus;
+import lombok.Data;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-
-import com.zeeyeh.quyvera.user.enums.UserBanStatus;
-import lombok.Data;
 
 /**
  * 用户封禁记录表

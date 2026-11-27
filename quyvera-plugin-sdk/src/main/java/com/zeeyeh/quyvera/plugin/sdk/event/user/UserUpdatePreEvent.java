@@ -3,7 +3,6 @@ package com.zeeyeh.quyvera.plugin.sdk.event.user;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 

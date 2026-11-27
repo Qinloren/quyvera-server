@@ -5,7 +5,6 @@ import com.zeeyeh.quyvera.plugin.sdk.entity.config.PluginMetaLoader;
 import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginLoader;
 import lombok.extern.slf4j.Slf4j;
 
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
