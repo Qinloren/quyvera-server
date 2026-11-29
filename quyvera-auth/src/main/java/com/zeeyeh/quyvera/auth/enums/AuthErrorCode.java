@@ -20,7 +20,11 @@ public enum AuthErrorCode implements ErrorCode {
     ROLE_EXIST(32006, "error.role.exist"),
     ROLE_NOT_EXIST(32007, "error.role.not.exist"),
     ROLE_UPDATE_FAILED(32008, "error.role.update.failed"),
-    ROLE_DETAIL_INVALID_TYPE(32009, "error.role.detail.invalid.type")
+    ROLE_DETAIL_INVALID_TYPE(32009, "error.role.detail.invalid.type"),
+    USER_ALREADY_BIND_ROLE(32010, "error.user.already.bind.role"),
+    USER_NOT_BIND_ROLE(32011, "error.user.not.bind.role"),
+    USER_UNBIND_ROLE_FAILED(32012, "error.user.unbind.role.failed"),
+    USER_NOT_BIND_ANY_ROLE(32013, "error.user.not.bind.any.role")
     ;
     private final Integer code;
     private final String key;

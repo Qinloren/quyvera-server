@@ -1,11 +1,16 @@
 package com.zeeyeh.quyvera.auth.controller;
 
+import com.zeeyeh.quyvera.auth.domain.RoleRef;
+import com.zeeyeh.quyvera.auth.domain.UserRef;
 import com.zeeyeh.quyvera.auth.dto.RoleCreateDto;
 import com.zeeyeh.quyvera.auth.dto.RolePageQueryDto;
 import com.zeeyeh.quyvera.auth.dto.RoleUpdateDto;
+import com.zeeyeh.quyvera.auth.dto.UserRoleRelPageQueryDto;
 import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
 import com.zeeyeh.quyvera.auth.service.RoleService;
+import com.zeeyeh.quyvera.auth.service.UserRoleRelService;
 import com.zeeyeh.quyvera.auth.vo.RoleVo;
+import com.zeeyeh.quyvera.auth.vo.UserRoleRelVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
@@ -25,6 +30,7 @@ import org.springframework.web.bind.annotation.*;
 public class RoleController {
 
     private final RoleService roleService;
+    private final UserRoleRelService userRoleRelService;
 
     /**
      * 创建角色
@@ -109,5 +115,47 @@ public class RoleController {
     @PluginEvent(value = RoleUpdateStatusPostEvent.class, phase = PluginEvent.Phase.POST)
     public void updateStatus(@PathVariable("rid") Long roleId, @RequestParam("status") Boolean status) {
         roleService.updateStatus(roleId, status);
+    }
+
+    /**
+     * 绑定用户角色
+     * @param user 用户
+     * @param role 角色
+     * @return 用户-角色关联视图对象
+     */
+    @PostMapping("/bind/{user}/{role}")
+    public UserRoleRelVo bindUser(@PathVariable UserRef user, @PathVariable RoleRef role) {
+        return userRoleRelService.bind(user, role);
+    }
+
+    /**
+     * 解绑用户角色
+     * @param user 用户
+     * @param role 角色
+     * @return 用户-角色关联视图对象
+     */
+    @PostMapping("/bind/{user}/{role}")
+    public UserRoleRelVo unbindUser(@PathVariable UserRef user, @PathVariable RoleRef role) {
+        return userRoleRelService.unbind(user, role);
+    }
+
+    /**
+     * 获取用户角色信息
+     * @param userId 用户Id
+     * @return 用户-角色关联视图对象
+     */
+    @GetMapping("/user/{uid}")
+    public UserRoleRelVo detailByUser(@PathVariable("uid") Long userId) {
+        return userRoleRelService.getRelByUserId(userId);
+    }
+
+    /**
+     * 分页查询用户关联角色
+     * @param dto 分页查询参数
+     * @return 分页查询结果
+     */
+    @GetMapping("/user/search")
+    public PageResult<UserRoleRelVo> searchByUser(UserRoleRelPageQueryDto dto) {
+        return userRoleRelService.pageQuery(dto);
     }
 }
