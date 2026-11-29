@@ -9,7 +9,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @date 2026/10/20 20:51
  */
 @Data
-@ConfigurationProperties(prefix = "app.locale")
+@ConfigurationProperties(prefix = "app.locales")
 public class AppLocaleProperties {
 
     /**
