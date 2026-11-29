@@ -1,6 +1,7 @@
 package com.zeeyeh.quyvera.common.plugin.aspect;
 
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginIgnoreParam;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.common.plugin.exceptions.PluginEventVetoException;
 import com.zeeyeh.quyvera.common.plugin.publisher.PluginEventPublisher;
@@ -9,6 +10,7 @@ import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.reflect.MethodUtils;
 import org.aspectj.lang.ProceedingJoinPoint;
 import org.aspectj.lang.annotation.Around;
 import org.aspectj.lang.annotation.Aspect;
@@ -206,6 +208,10 @@ public class PluginEventAspect {
 
         for (ParameterMapping mapping : mappings.values()) {
 
+            if (mapping.ignore) {
+                continue;
+            }
+
             int index = mapping.index;
 
             if (index >= args.length) {
@@ -252,6 +258,10 @@ public class PluginEventAspect {
                 resolveParameterMappings(method, binding);
 
         for (ParameterMapping mapping : mappings.values()) {
+
+            if (mapping.ignore) {
+                continue;
+            }
 
             int index = mapping.index;
 
@@ -300,9 +310,11 @@ public class PluginEventAspect {
                     ? PluginParam.Mode.PROPERTY
                     : PluginParam.Mode.BEAN;
 
+            boolean ignoreParam = hasIgnoreParamAnnotation(method);
+
             result.put(
                     parameterName,
-                    new ParameterMapping(0, parameterName, mode)
+                    new ParameterMapping(0, parameterName, mode, ignoreParam)
             );
 
             return result;
@@ -346,12 +358,17 @@ public class PluginEventAspect {
                     new ParameterMapping(
                             index,
                             name,
-                            configured.mode()
+                            configured.mode(),
+                            configured.ignore()
                     )
             );
         }
 
         return result;
+    }
+
+    private boolean hasIgnoreParamAnnotation(Method method) {
+        return method != null && method.isAnnotationPresent(PluginIgnoreParam.class);
     }
 
     /**
@@ -654,14 +671,18 @@ public class PluginEventAspect {
 
         private final PluginParam.Mode mode;
 
+        private final boolean ignore;
+
         private ParameterMapping(
                 int index,
                 String name,
-                PluginParam.Mode mode
+                PluginParam.Mode mode,
+                boolean ignore
         ) {
             this.index = index;
             this.name = name;
             this.mode = mode;
+            this.ignore = ignore;
         }
     }
 }

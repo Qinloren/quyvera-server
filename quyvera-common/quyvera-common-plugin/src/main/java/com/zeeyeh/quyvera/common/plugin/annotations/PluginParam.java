@@ -25,6 +25,11 @@ public @interface PluginParam {
   Mode mode();
 
   /**
+   * 是否忽略参数
+   */
+  boolean ignore() default false;
+
+  /**
    * 参数映射模式
    */
   enum Mode {

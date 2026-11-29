@@ -2,15 +2,21 @@ package com.zeeyeh.quyvera.auth.controller;
 
 import cn.hutool.core.util.StrUtil;
 import com.zeeyeh.quyvera.auth.dto.RegisterDto;
+import com.zeeyeh.quyvera.auth.dto.UserLoginLogPageQueryDto;
 import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
 import com.zeeyeh.quyvera.auth.service.AuthService;
+import com.zeeyeh.quyvera.auth.service.UserLoginLogService;
 import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.auth.vo.RefreshVo;
+import com.zeeyeh.quyvera.auth.vo.UserLoginLogVo;
+import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
 import com.zeeyeh.quyvera.common.entity.CurrentUserPrincipal;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.*;
+import com.zeeyeh.quyvera.plugin.sdk.event.user.UserLoginLogSearchPostEvent;
+import com.zeeyeh.quyvera.plugin.sdk.event.user.UserLoginLogSearchPreEvent;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
@@ -30,6 +36,7 @@ import java.util.Map;
 public class AuthController {
 
     private final AuthService authService;
+    private final UserLoginLogService userLoginLogService;
 
     /**
      * 登录
@@ -55,7 +62,10 @@ public class AuthController {
      */
     @PostMapping("/register")
     @ResponseBody
-    @PluginEvent(value = AuthRegisterPreEvent.class)
+    @PluginEvent(value = AuthRegisterPreEvent.class, params = {
+            @PluginParam(name = "dto", mode = PluginParam.Mode.BEAN),
+            @PluginParam(name = "request", mode = PluginParam.Mode.BEAN, ignore = true)
+    })
     @PluginEvent(value = AuthRegisterPostEvent.class, phase = PluginEvent.Phase.POST)
     public UserVo register(@RequestParam RegisterDto dto, HttpServletRequest request) {
         return authService.register(dto, request);
@@ -66,7 +76,7 @@ public class AuthController {
      * @param principal 当前用户信息
      */
     @PostMapping("/logout")
-    @PluginEvent(value = AuthLogoutPreEvent.class)
+    @PluginEvent(AuthLogoutPreEvent.class)
     @PluginEvent(value = AuthLogoutPostEvent.class, phase = PluginEvent.Phase.POST)
     public void logout(@AuthenticationPrincipal CurrentUserPrincipal principal) {
         authService.logout(
@@ -75,11 +85,32 @@ public class AuthController {
                 principal.getAccessId());
     }
 
+    /**
+     * 刷新Token
+     * @param token refreshToken
+     * @return 刷新结果
+     */
     @PostMapping("/refresh")
+    @ResponseBody
+    @PluginEvent(AuthRefreshTokenPreEvent.class)
+    @PluginEvent(value = AuthRefreshTokenPostEvent.class, phase = PluginEvent.Phase.POST)
     public RefreshVo refresh(@RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
         boolean isValid = StrUtil.isNotBlank(token) && StrUtil.isSubEquals(token, 0, "Bearer ", 0, 7, true);
         BusinessAsserts.check(!isValid, AuthErrorCode.INVALID_REFRESH_TOKEN);
         token = StrUtil.subBefore(token, "Bearer ", false);
         return authService.refresh(token);
+    }
+
+    /**
+     * 用户记录分页查询
+     * @param dto 用户记录分页查询参数
+     * @return 用户记录分页结果
+     */
+    @GetMapping("/search")
+    @ResponseBody
+    @PluginEvent(UserLoginLogSearchPreEvent.class)
+    @PluginEvent(value = UserLoginLogSearchPostEvent.class, phase = PluginEvent.Phase.POST)
+    public PageResult<UserLoginLogVo> pageQuery(UserLoginLogPageQueryDto dto) {
+        return userLoginLogService.pageQuery(dto);
     }
 }
