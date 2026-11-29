@@ -33,11 +33,11 @@
             <artifactId>quyvera-common-plugin</artifactId>
             <version>${quyvera-common-plugin.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>com.zeeyeh</groupId>-->
-<!--            <artifactId>quyvera-user-api</artifactId>-->
-<!--            <version>${quyvera-user-api.version}</version>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>com.zeeyeh</groupId>
+            <artifactId>quyvera-user-api</artifactId>
+            <version>${quyvera-user-api.version}</version>
+        </dependency>
         <dependency>
             <groupId>com.zeeyeh</groupId>
             <artifactId>quyvera-plugin-sdk</artifactId>
@@ -48,13 +48,13 @@
             <artifactId>quyvera-common-web</artifactId>
             <version>${quyvera-common-web.version}</version>
         </dependency>
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.grpc</groupId>-->
-<!--            <artifactId>spring-grpc-client-spring-boot-starter</artifactId>-->
-<!--        </dependency>-->
+        <dependency>
+            <groupId>net.devh</groupId>
+            <artifactId>grpc-client-spring-boot-starter</artifactId>
+        </dependency>
         <dependency>
             <groupId>com.baomidou</groupId>
-            <artifactId>mybatis-plus-spring-boot4-starter</artifactId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
         </dependency>
         <dependency>
             <groupId>com.alibaba.cloud</groupId>
