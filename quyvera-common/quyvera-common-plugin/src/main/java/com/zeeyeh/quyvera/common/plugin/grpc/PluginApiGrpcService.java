@@ -7,7 +7,7 @@ import com.zeeyeh.quyvera.plugin.api.v1.PluginApiServiceGrpc;
 import io.grpc.Status;
 import io.grpc.stub.StreamObserver;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.grpc.server.service.GrpcService;
+import net.devh.boot.grpc.server.service.GrpcService;
 
 /**
  * @author Qinloren

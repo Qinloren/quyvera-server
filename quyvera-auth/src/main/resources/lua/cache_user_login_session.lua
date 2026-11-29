@@ -2,25 +2,25 @@
 ---@diagnostic disable: undefined-global
 
 --[[
-    保存用户登录 Session
+    退出当前用户登录 Session
 
     KEYS[1]：Session Hash Key
     KEYS[2]：用户 Session Set Key
 
-    ARGV[1]：Session ID
-    ARGV[2]：Session 过期时间（秒）
-    ARGV[3...]：Hash 字段和值，成对传入
+    ARGV[1]：Session ID（JSON 序列化）
+    ARGV[2]：当前请求的 Access ID（JSON 序列化）
 
     返回值：
-    1：保存成功
-    Redis error：保存失败
+     1：注销成功
+     0：Session 不存在
+    -1：Access ID 不匹配
 ]]
 
 local sessionKey = KEYS[1]
 local sessionsKey = KEYS[2]
 
 local sessionId = ARGV[1]
-local expireSeconds = tonumber(ARGV[2])
+local accessId = ARGV[2]
 
 -- =====================================
 -- 1. 参数校验
@@ -38,38 +38,12 @@ if not sessionId or sessionId == "" then
     return redis.error_reply("Invalid session ID")
 end
 
-if not expireSeconds
-    or expireSeconds <= 0
-    or expireSeconds ~= math.floor(expireSeconds) then
-
-    return redis.error_reply("Invalid expiration")
-end
-
-if #ARGV < 4 or (#ARGV - 2) % 2 ~= 0 then
-    return redis.error_reply("Invalid hash arguments")
+if not accessId or accessId == "" then
+    return redis.error_reply("Invalid access ID")
 end
 
 -- =====================================
--- 2. Hash 字段校验
--- =====================================
-
-for i = 3, #ARGV, 2 do
-
-    local field = ARGV[i]
-    local value = ARGV[i + 1]
-
-    if not field or field == "" then
-        return redis.error_reply("Invalid hash field")
-    end
-
-    if not value then
-        return redis.error_reply("Invalid hash value")
-    end
-
-end
-
--- =====================================
--- 3. Redis Key 类型校验
+-- 2. Redis Key 类型校验
 -- =====================================
 
 local sessionType = redis.call("TYPE", sessionKey).ok
@@ -84,45 +58,49 @@ if sessionsType ~= "none" and sessionsType ~= "set" then
 end
 
 -- =====================================
--- 4. 写入 Session Hash
+-- 3. 获取当前 Session 的 Access ID
 -- =====================================
 
-for i = 3, #ARGV, 2 do
-
-    redis.call(
-        "HSET",
-        sessionKey,
-        ARGV[i],
-        ARGV[i + 1]
-    )
-
-end
-
--- =====================================
--- 5. 设置 Session Hash 过期时间
--- =====================================
-
-local expireResult = redis.call(
-    "EXPIRE",
+local currentAccessId = redis.call(
+    "HGET",
     sessionKey,
-    expireSeconds
+    "accessId"
 )
 
--- EXPIRE 返回 0 表示 Key 不存在
-if expireResult ~= 1 then
+-- =====================================
+-- 4. Session 不存在
+-- =====================================
 
-    redis.call("DEL", sessionKey)
+if not currentAccessId then
 
-    return redis.error_reply("Failed to set session expiration")
+    -- 清理可能残留的 Session ID
+    redis.call(
+        "SREM",
+        sessionsKey,
+        sessionId
+    )
+
+    return 0
 
 end
 
 -- =====================================
--- 6. 添加 Session ID 到用户集合
+-- 5. 校验 Access ID
 -- =====================================
 
+if currentAccessId ~= accessId then
+    return -1
+end
+
+-- =====================================
+-- 6. 删除当前 Session
+-- =====================================
+
+redis.call("DEL", sessionKey)
+
+-- 从用户 Session 集合中移除
 redis.call(
-    "SADD",
+    "SREM",
     sessionsKey,
     sessionId
 )

@@ -35,6 +35,15 @@ public class TokenUtil {
      * @return token字符串
      */
     public JwtBuilder generateToken() {
+        return generateToken(RandomUtil.randomString(16));
+    }
+
+    /**
+     * 生成token
+     * @param userId 用户Id
+     * @return token字符串
+     */
+    public JwtBuilder generateToken(String userId) {
         Map<String, Object> map = new HashMap<>();
         int count = 5 + RandomUtil.randomInt(6);
         for (int i = 0; i < count; i++) {
@@ -46,7 +55,7 @@ public class TokenUtil {
         map.put("un", RandomUtil.randomString(6));
         map.put("isAdmin", RandomUtil.randomBoolean());
         map.put("role", "ROLE_" + RandomUtil.randomString(4));
-        return generateToken(RandomUtil.randomString(16), map);
+        return generateToken(userId, map);
     }
 
     /**

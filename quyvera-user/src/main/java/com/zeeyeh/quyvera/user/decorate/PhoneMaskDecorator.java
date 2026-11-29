@@ -1,11 +1,11 @@
 package com.zeeyeh.quyvera.user.decorate;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.zeeyeh.quyvera.common.decorate.DecoratorContext;
 import com.zeeyeh.quyvera.common.decorate.FieldDecorator;
 import com.zeeyeh.quyvera.common.decorate.FieldMeta;
 import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.JsonNode;
 
 import java.util.regex.Pattern;
 
@@ -25,10 +25,10 @@ public class PhoneMaskDecorator implements FieldDecorator {
 
     @Override
     public JsonNode decorate(FieldMeta fieldMeta, JsonNode value, DecoratorContext context) {
-        if (!value.isString()) {
+        if (!value.isTextual()) {
             return null;
         }
-        String masked = PHONE.matcher(value.asString()).replaceAll("$1****$2");
-        return context.getNodeFactory().stringNode(masked);
+        String masked = PHONE.matcher(value.asText()).replaceAll("$1****$2");
+        return context.getNodeFactory().textNode(masked);
     }
 }

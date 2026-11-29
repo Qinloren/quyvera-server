@@ -41,9 +41,9 @@ public class PluginGrpcNacosRegistration {
 
     public PluginGrpcNacosRegistration(
             NacosDiscoveryProperties discoveryProperties,
-            @Value("${app.plugin.grpc.discovery.service-name:quyvera-plugin-grpc}")
+            @Value("${app.plugin.api.service-name:quyvera-plugin-grpc}")
             String serviceName,
-            @Value("${spring.grpc.server.port}")
+            @Value("${grpc.server.port}")
             int grpcPort) {
 
         this.discoveryProperties = discoveryProperties;

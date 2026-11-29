@@ -1,16 +1,16 @@
 package com.zeeyeh.quyvera.common.decorate;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.json.JsonMapper;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import lombok.AllArgsConstructor;
 import org.springframework.http.converter.ByteArrayHttpMessageConverter;
 import org.springframework.http.converter.ResourceHttpMessageConverter;
 import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.JsonNode;
-import tools.jackson.databind.json.JsonMapper;
-import tools.jackson.databind.node.ArrayNode;
-import tools.jackson.databind.node.JsonNodeFactory;
-import tools.jackson.databind.node.ObjectNode;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -20,7 +20,7 @@ import java.util.Set;
 @AllArgsConstructor
 public class PayloadDecorator {
 
-    private final JsonMapper jsonMapper;
+    private final ObjectMapper objectMapper;
     private final List<FieldDecorator> decorators;
     private static final List<Class<?>> IGNORED_CONVERTERS = List.of(
             ByteArrayHttpMessageConverter.class,
@@ -32,8 +32,8 @@ public class PayloadDecorator {
         if (body == null || decorators.isEmpty()) {
             return null;
         }
-        JsonNode root = jsonMapper.valueToTree(body);
-        if (!root.isContainer()) {
+        JsonNode root = objectMapper.valueToTree(body);
+        if (!root.isContainerNode()) {
             return null;
         }
         DecoratorContext context = new DecoratorContext(JsonNodeFactory.instance);

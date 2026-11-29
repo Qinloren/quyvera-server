@@ -1,11 +1,12 @@
 package com.zeeyeh.quyvera.common.advice;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import com.zeeyeh.quyvera.common.annotations.SkipResultDecorate;
 import com.zeeyeh.quyvera.common.annotations.SkipResultWrapper;
 import com.zeeyeh.quyvera.common.core.entity.Result;
 import com.zeeyeh.quyvera.common.decorate.PayloadDecorator;
 import lombok.RequiredArgsConstructor;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.http.MediaType;
@@ -14,7 +15,6 @@ import org.springframework.http.server.ServerHttpRequest;
 import org.springframework.http.server.ServerHttpResponse;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseBodyAdvice;
-import tools.jackson.databind.JsonNode;
 
 import java.lang.annotation.Annotation;
 

@@ -1,6 +1,7 @@
 package com.zeeyeh.quyvera.common.decorate;
 
-import tools.jackson.databind.JsonNode;
+
+import com.fasterxml.jackson.databind.JsonNode;
 
 public interface FieldDecorator {
     boolean applies(FieldMeta meta);

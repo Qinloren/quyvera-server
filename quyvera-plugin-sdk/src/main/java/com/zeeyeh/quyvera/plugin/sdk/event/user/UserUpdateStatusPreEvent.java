@@ -3,12 +3,16 @@ package com.zeeyeh.quyvera.plugin.sdk.event.user;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 /**
  * 更新用户状态前事件
  * @author Qinloren
  * @date 2026/11/16 17:47
  */
+@EqualsAndHashCode(callSuper = true)
+@Data
 public class UserUpdateStatusPreEvent extends Event implements Vetoable {
     private boolean vetoed;
 

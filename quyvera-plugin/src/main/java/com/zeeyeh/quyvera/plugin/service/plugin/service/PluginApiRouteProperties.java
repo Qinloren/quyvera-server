@@ -1,5 +1,6 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.service;
 
+import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.boot.context.properties.ConfigurationProperties;
@@ -12,8 +13,7 @@ import java.util.Map;
  * @author Qinloren
  * @date 2026/11/16 22:22
  */
-@Getter
-@Setter
+@Data
 @Component
 @ConfigurationProperties(prefix = "app.plugin.api")
 public class PluginApiRouteProperties {

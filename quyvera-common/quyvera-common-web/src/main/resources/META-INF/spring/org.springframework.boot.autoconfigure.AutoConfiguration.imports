@@ -2,3 +2,4 @@ com.zeeyeh.quyvera.common.config.AppSecurityConfiguration
 com.zeeyeh.quyvera.common.config.AppLocaleConfiguration
 com.zeeyeh.quyvera.common.config.RedisConfiguration
 com.zeeyeh.quyvera.common.config.PasswordConfiguration
+com.zeeyeh.quyvera.common.config.IdConfiguration

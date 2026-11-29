@@ -11,6 +11,11 @@ option java_outer_classname = "UserServiceApi";
  */
 service UserService {
 
+  /**
+   * 创建用户
+   */
+  rpc CreateUser(CreateUserRequest) returns (UserInfo);
+
   /*
    * 根据用户Id获取用户信息
    */
@@ -55,6 +60,14 @@ service UserService {
    * 批量根据用户Id批量获取用户信息
    */
   rpc BatchGetUserProfileByIds(BatchGetUserProfileByIdsRequest) returns (BatchGetUserProfileByIdsResponse);
+}
+
+message CreateUserRequest {
+  string username = 1;
+  string password = 2;
+  string phone = 3;
+  string email = 4;
+  UserStatus status = 5;
 }
 
 message GetUserByIdRequest {

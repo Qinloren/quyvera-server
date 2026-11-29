@@ -1,13 +1,21 @@
 package com.zeeyeh.quyvera.auth.controller;
 
+import cn.hutool.core.util.StrUtil;
+import com.zeeyeh.quyvera.auth.dto.RegisterDto;
+import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
 import com.zeeyeh.quyvera.auth.service.AuthService;
 import com.zeeyeh.quyvera.auth.vo.LoginVo;
+import com.zeeyeh.quyvera.auth.vo.RefreshVo;
+import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
+import com.zeeyeh.quyvera.common.entity.CurrentUserPrincipal;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
-import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPostEvent;
-import com.zeeyeh.quyvera.plugin.sdk.event.auth.AuthLoginPreEvent;
+import com.zeeyeh.quyvera.plugin.sdk.event.auth.*;
+import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -38,5 +46,40 @@ public class AuthController {
     @PluginEvent(value = AuthLoginPostEvent.class, phase = PluginEvent.Phase.POST)
     public LoginVo login(@RequestParam("type") String type, @RequestParam Map<String, Object> params, HttpServletRequest request) {
         return authService.login(type, params, request);
+    }
+
+    /**
+     * 注册
+     * @param dto 注册参数
+     * @return 用户信息
+     */
+    @PostMapping("/register")
+    @ResponseBody
+    @PluginEvent(value = AuthRegisterPreEvent.class)
+    @PluginEvent(value = AuthRegisterPostEvent.class, phase = PluginEvent.Phase.POST)
+    public UserVo register(@RequestParam RegisterDto dto, HttpServletRequest request) {
+        return authService.register(dto, request);
+    }
+
+    /**
+     * 退出登录
+     * @param principal 当前用户信息
+     */
+    @PostMapping("/logout")
+    @PluginEvent(value = AuthLogoutPreEvent.class)
+    @PluginEvent(value = AuthLogoutPostEvent.class, phase = PluginEvent.Phase.POST)
+    public void logout(@AuthenticationPrincipal CurrentUserPrincipal principal) {
+        authService.logout(
+                principal.getUserId(),
+                principal.getSessionId(),
+                principal.getAccessId());
+    }
+
+    @PostMapping("/refresh")
+    public RefreshVo refresh(@RequestHeader(HttpHeaders.AUTHORIZATION) String token) {
+        boolean isValid = StrUtil.isNotBlank(token) && StrUtil.isSubEquals(token, 0, "Bearer ", 0, 7, true);
+        BusinessAsserts.check(!isValid, AuthErrorCode.INVALID_REFRESH_TOKEN);
+        token = StrUtil.subBefore(token, "Bearer ", false);
+        return authService.refresh(token);
     }
 }

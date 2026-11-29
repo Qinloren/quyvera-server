@@ -26,12 +26,12 @@ public class IpRegionConfiguration {
         try {
             ClassPathResource v4PathResource = new ClassPathResource(v4dbPath);
             ConfigBuilder v4Builder = Config.custom()
-                    .setCachePolicy(Config.VIndexCache)
+                    .setCachePolicy(Config.BufferCache)
                     .setSearchers(15);
             Config v4 = v4Builder.setXdbInputStream(v4PathResource.getStream()).asV4();
             ClassPathResource v6PathResource = new ClassPathResource(v6dbPath);
             ConfigBuilder v6Builder = Config.custom()
-                    .setCachePolicy(Config.VIndexCache)
+                    .setCachePolicy(Config.BufferCache)
                     .setSearchers(15);
             Config v6 = v6Builder.setXdbInputStream(v6PathResource.getStream()).asV6();
             return Ip2Region.create(v4, v6);

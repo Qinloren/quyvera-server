@@ -2,6 +2,7 @@ package com.zeeyeh.quyvera.common.config;
 
 import cn.hutool.core.lang.Snowflake;
 import cn.hutool.core.util.IdUtil;
+import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
@@ -10,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
  * @author Qinloren
  * @date 2026/10/20 16:29
  */
-@Configuration
+@AutoConfiguration
 public class IdConfiguration {
 
     @Bean

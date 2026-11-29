@@ -1,9 +1,9 @@
 package com.zeeyeh.quyvera.common.factory;
 
 import com.zeeyeh.quyvera.common.config.properties.AppLocaleProperties;
+import lombok.NonNull;
 import lombok.extern.slf4j.Slf4j;
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.annotation.Primary;
 import org.springframework.context.support.AbstractMessageSource;

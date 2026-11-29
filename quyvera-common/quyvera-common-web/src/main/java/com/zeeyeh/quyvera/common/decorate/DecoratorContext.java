@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.common.decorate;
 
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import lombok.Getter;
-import tools.jackson.databind.node.JsonNodeFactory;
 
 import java.util.HashMap;
 import java.util.Map;

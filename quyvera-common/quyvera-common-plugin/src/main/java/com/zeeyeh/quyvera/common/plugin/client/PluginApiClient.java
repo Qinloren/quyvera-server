@@ -7,9 +7,9 @@ import com.zeeyeh.quyvera.plugin.api.v1.PluginApiServiceGrpc;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.PluginServiceException;
 import io.grpc.StatusRuntimeException;
 import lombok.extern.slf4j.Slf4j;
+import net.devh.boot.grpc.client.channelfactory.GrpcChannelFactory;
 import org.springframework.cloud.client.ServiceInstance;
 import org.springframework.cloud.client.discovery.DiscoveryClient;
-import org.springframework.grpc.client.GrpcChannelFactory;
 import org.springframework.stereotype.Component;
 
 import java.lang.reflect.Type;

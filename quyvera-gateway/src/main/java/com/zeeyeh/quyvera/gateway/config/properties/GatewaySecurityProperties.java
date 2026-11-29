@@ -12,7 +12,11 @@ import java.util.List;
  * @date 2026/10/20 19:53
  */
 @Data
-@ConfigurationProperties(prefix = "app.security")
+@ConfigurationProperties(prefix = "app.gateway")
 public class GatewaySecurityProperties {
+
+    /**
+     * 白名单路由
+     */
     private List<String> whitelist = new ArrayList<>();
 }

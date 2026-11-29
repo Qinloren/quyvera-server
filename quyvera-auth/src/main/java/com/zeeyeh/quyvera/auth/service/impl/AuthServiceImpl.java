@@ -1,24 +1,30 @@
 package com.zeeyeh.quyvera.auth.service.impl;
 
+import cn.hutool.core.util.BooleanUtil;
 import cn.hutool.core.util.IdUtil;
 import cn.hutool.extra.servlet.JakartaServletUtil;
 import cn.hutool.http.useragent.UserAgent;
 import cn.hutool.http.useragent.UserAgentUtil;
 import com.alibaba.fastjson2.JSON;
 import com.zeeyeh.quyvera.auth.config.properties.AppTokenProperties;
+import com.zeeyeh.quyvera.auth.dto.RegisterDto;
 import com.zeeyeh.quyvera.auth.enums.AuthErrorCode;
 import com.zeeyeh.quyvera.auth.service.AuthService;
 import com.zeeyeh.quyvera.auth.task.event.AuthCompletionEvent;
 import com.zeeyeh.quyvera.auth.vo.LoginVo;
+import com.zeeyeh.quyvera.auth.vo.RefreshVo;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
 import com.zeeyeh.quyvera.common.core.utils.TokenUtil;
 import com.zeeyeh.quyvera.common.plugin.client.PluginApiTemplate;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthRequest;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthResult;
-import com.zeeyeh.quyvera.plugin.sdk.auth.AuthStrategy;
+import com.zeeyeh.quyvera.plugin.sdk.auth.*;
+import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
+import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.PluginServiceException;
 import com.zeeyeh.quyvera.plugin.sdk.extension.PluginExtensionResult;
+import com.zeeyeh.quyvera.user.api.v1.CreateUserRequest;
+import com.zeeyeh.quyvera.user.api.v1.UserServiceGrpc;
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtBuilder;
 import io.jsonwebtoken.JwtParser;
 import io.jsonwebtoken.Jwts;
@@ -26,13 +32,17 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.Strings;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.script.DefaultRedisScript;
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 
+import javax.crypto.SecretKey;
 import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.time.ZoneId;
 import java.util.*;
 
 /**
@@ -47,6 +57,9 @@ public class AuthServiceImpl implements AuthService {
     private final ApplicationEventPublisher applicationEventPublisher;
     private final AppTokenProperties appTokenProperties;
     private final DefaultRedisScript<Long> cacheUserLoginSessionScript;
+    private final DefaultRedisScript<Long> logoutUserLoginSessionScript;
+    private final UserServiceGrpc.UserServiceBlockingStub userServiceStub;
+    private final DefaultRedisScript<Long> rotateRefreshTokenScript;
 
     @SuppressWarnings("unchecked")
     @Override
@@ -69,13 +82,13 @@ public class AuthServiceImpl implements AuthService {
         int accessExpire = appTokenProperties.getAccessExpire();
         int refreshExpire = appTokenProperties.getRefreshExpire();
         boolean rememberMe = Boolean.parseBoolean(String.valueOf(params.getOrDefault("rememberMe", false)));
-        JwtBuilder accessTokenBuilder = TokenUtil.builder(secretKey, accessExpire).generateToken();
+        JwtBuilder accessTokenBuilder = TokenUtil.builder(secretKey, accessExpire).generateToken(String.valueOf(userInfo.getId()));
         String sessionId = IdUtil.fastSimpleUUID();
         accessTokenBuilder.claim("sid", sessionId);
         String accessToken = accessTokenBuilder.compact();
         String refreshToken = null;
         if (rememberMe) {
-            JwtBuilder refreshTokenBuilder = TokenUtil.builder(secretKey, refreshExpire).generateToken();
+            JwtBuilder refreshTokenBuilder = TokenUtil.builder(secretKey, refreshExpire).generateToken(String.valueOf(userInfo.getId()));
             refreshTokenBuilder.claim("sid", sessionId);
             refreshToken = refreshTokenBuilder.compact();
         }
@@ -84,7 +97,6 @@ public class AuthServiceImpl implements AuthService {
         cacheToken(userId, rememberMe, sessionId, accessToken, refreshToken, request);
         return new LoginVo(accessToken, refreshToken, userInfo);
     }
-
 
     private void cacheToken(Long userId, boolean rememberMe, String sessionId, String accessToken, String refreshToken, HttpServletRequest request) {
         JwtParser jwtParser = Jwts.parser()
@@ -171,5 +183,83 @@ public class AuthServiceImpl implements AuthService {
             throw new PluginServiceException("认证策略服务返回空数据");
         }
         return JSON.parseObject(response.getResultJson(), AuthResult.class);
+    }
+
+    @Override
+    public UserVo register(RegisterDto dto, HttpServletRequest request) {
+        com.zeeyeh.quyvera.user.api.v1.UserInfo userInfo = userServiceStub.createUser(CreateUserRequest.newBuilder()
+                        .setUsername(dto.getUsername())
+                        .setPassword(dto.getPassword())
+                        .setPhone(dto.getPhone())
+                        .setEmail(dto.getEmail())
+                        .setStatus(com.zeeyeh.quyvera.user.api.v1.UserStatus.valueOf(dto.getStatus().name()))
+                .build());
+        return new UserVo(
+                userInfo.getUserId(),
+                userInfo.getUsername(),
+                userInfo.getPhone(),
+                userInfo.getEmail(),
+                UserStatus.valueOf(userInfo.getStatus().name()),
+                userInfo.getRegisterIp(),
+                Instant.ofEpochMilli(userInfo.getLastLoginTime()).atZone(ZoneId.systemDefault()).toLocalDateTime(),
+                userInfo.getLastLoginIp(),
+                Instant.ofEpochMilli(userInfo.getCreateTime()).atZone(ZoneId.systemDefault()).toLocalDateTime(),
+                Instant.ofEpochMilli(userInfo.getUpdateTime()).atZone(ZoneId.systemDefault()).toLocalDateTime()
+        );
+    }
+
+    @Override
+    public void logout(Long userId, String sessionId, String accessId) {
+        String accessTokenRedisKey = "quyvera:auth:{%s}:session:%s".formatted(userId, sessionId);
+        String accessTokenListRedisKey = "quyvera:auth:{%s}:sessions".formatted(userId);
+        Long result = redisTemplate.execute(
+                logoutUserLoginSessionScript,
+                List.of(accessTokenRedisKey, accessTokenListRedisKey),
+                sessionId,
+                accessId
+        );
+        BusinessAsserts.check(!Objects.equals(result, 1L), AuthErrorCode.LOGOUT_FAILURE);
+    }
+
+    @Override
+    public RefreshVo refresh(String refreshToken) {
+        SecretKey secretKey = Keys.hmacShaKeyFor(appTokenProperties.getSecret().getBytes(StandardCharsets.UTF_8));
+        Claims claims = Jwts.parser()
+                .verifyWith(secretKey)
+                .build()
+                .parseSignedClaims(refreshToken)
+                .getPayload();
+        String id = claims.getId();
+        String userId = claims.getSubject();
+        String sessionId = claims.get("sid", String.class);
+        BusinessAsserts.check(!StringUtils.isNotBlank(id) ||
+                !StringUtils.isNotBlank(userId) ||
+                !StringUtils.isNotBlank(sessionId), AuthErrorCode.INVALID_REFRESH_TOKEN);
+        String redisKey = "quyvera:auth:{%s}:session:%s".formatted(userId, sessionId);
+        Map<Object, Object> session = redisTemplate.opsForHash().entries(redisKey);
+        BusinessAsserts.check(session.isEmpty(), AuthErrorCode.INVALID_REFRESH_TOKEN);
+        boolean rememberMe = BooleanUtil.toBoolean(String.valueOf(session.get("rememberMe")));
+        BusinessAsserts.check(!rememberMe, AuthErrorCode.INVALID_REFRESH_TOKEN);
+        Object accessIdValue = session.get("accessId");
+        Object redisRefreshIdValue = session.get("refreshId");
+        BusinessAsserts.check(accessIdValue == null || redisRefreshIdValue == null, AuthErrorCode.INVALID_REFRESH_TOKEN);
+        String accessId = String.valueOf(accessIdValue);
+        String currentRefreshId = String.valueOf(redisRefreshIdValue);
+        BusinessAsserts.check(!Strings.CS.equals(id, currentRefreshId), AuthErrorCode.INVALID_REFRESH_TOKEN);
+        String newAccessId = IdUtil.fastSimpleUUID();
+        String accessToken = TokenUtil.builder(appTokenProperties.getSecret(), appTokenProperties.getAccessExpire())
+                .generateToken(userId)
+                .claim("sid", sessionId)
+                .id(newAccessId)
+                .compact();
+        Long result = redisTemplate.execute(
+                rotateRefreshTokenScript,
+                Collections.singletonList(redisKey),
+                accessId,
+                id,
+                newAccessId
+        );
+        BusinessAsserts.check(result != 1L, AuthErrorCode.INVALID_REFRESH_TOKEN);
+        return new RefreshVo(accessToken);
     }
 }

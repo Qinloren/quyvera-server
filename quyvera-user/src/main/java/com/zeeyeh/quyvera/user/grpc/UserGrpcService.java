@@ -1,6 +1,7 @@
 package com.zeeyeh.quyvera.user.grpc;
 
 import com.zeeyeh.quyvera.user.api.v1.*;
+import com.zeeyeh.quyvera.user.dto.UserCreateDto;
 import com.zeeyeh.quyvera.user.service.UserBanService;
 import com.zeeyeh.quyvera.user.service.UserProfileService;
 import com.zeeyeh.quyvera.user.service.UserService;
@@ -8,7 +9,7 @@ import com.zeeyeh.quyvera.user.vo.UserBanVo;
 import com.zeeyeh.quyvera.user.vo.UserProfileVo;
 import com.zeeyeh.quyvera.user.vo.UserVo;
 import io.grpc.stub.StreamObserver;
-import org.springframework.grpc.server.service.GrpcService;
+import net.devh.boot.grpc.server.service.GrpcService;
 
 import java.time.ZoneId;
 import java.util.List;
@@ -29,6 +30,19 @@ public class UserGrpcService extends UserServiceGrpc.UserServiceImplBase {
         this.userService = userService;
         this.userBanService = userBanService;
         this.userProfileService = userProfileService;
+    }
+
+    @Override
+    public void createUser(CreateUserRequest request, StreamObserver<UserInfo> responseObserver) {
+        UserVo userVo = userService.createUser(new UserCreateDto(
+                request.getUsername(),
+                request.getPassword(),
+                request.getPhone(),
+                request.getEmail(),
+                toUserStatus(request.getStatus())
+        ));
+        responseObserver.onNext(toUserInfo(userVo));
+        responseObserver.onCompleted();
     }
 
     @Override
@@ -176,5 +190,12 @@ public class UserGrpcService extends UserServiceGrpc.UserServiceImplBase {
             return null;
         }
         return UserStatus.forNumber(status.ordinal());
+    }
+
+    private com.zeeyeh.quyvera.user.enums.UserStatus toUserStatus(UserStatus status) {
+        if (status == null) {
+            return null;
+        }
+        return com.zeeyeh.quyvera.user.enums.UserStatus.valueOf(status.name());
     }
 }

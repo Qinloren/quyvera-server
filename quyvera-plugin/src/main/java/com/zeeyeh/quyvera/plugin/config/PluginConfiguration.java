@@ -42,7 +42,7 @@ public class PluginConfiguration {
     }
 
     @Bean
-    public MavenLibraryResolver libraryResolver(@Value("${app.plugin.maven-folder}") String repository) {
+    public MavenLibraryResolver libraryResolver(@Value("${app.plugin.maven-folder:./plugins/lib}") String repository) {
         return new MavenLibraryResolver(Path.of(repository));
     }
 

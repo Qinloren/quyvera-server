@@ -20,4 +20,20 @@ public class RedisLuaConfiguration {
         script.setResultType(Long.class);
         return script;
     }
+
+    @Bean
+    public DefaultRedisScript<Long> logoutUserLoginSessionScript() {
+        DefaultRedisScript<Long> script = new DefaultRedisScript<>();
+        script.setLocation(new ClassPathResource("lua/logout_user_login_session.lua"));
+        script.setResultType(Long.class);
+        return script;
+    }
+
+    @Bean
+    public DefaultRedisScript<Long> rotateRefreshTokenScript() {
+        DefaultRedisScript<Long> script = new DefaultRedisScript<>();
+        script.setLocation(new ClassPathResource("lua/refresh_access_token.lua"));
+        script.setResultType(Long.class);
+        return script;
+    }
 }

@@ -1,6 +1,7 @@
 package com.zeeyeh.quyvera.common.decorate;
 
-import tools.jackson.databind.JsonNode;
+
+import com.fasterxml.jackson.databind.JsonNode;
 
 /**
  * 字段元信息
