@@ -46,7 +46,6 @@ public class UserLoginLogServiceImpl extends ServiceImpl<UserLoginLogMapper, Use
         userLoginLog.setId(snowflake.nextId());
         userLoginLog.setCreateTime(LocalDateTime.now());
         this.save(userLoginLog);
-        userLoginLogConvert.toVo(userLoginLog);
     }
 
     @PluginApi(value = "userLoginLog.pageQuery", params = {"dto"})

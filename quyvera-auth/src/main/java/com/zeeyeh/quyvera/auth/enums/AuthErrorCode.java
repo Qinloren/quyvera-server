@@ -16,7 +16,12 @@ public enum AuthErrorCode implements ErrorCode {
     AUTH_FAILURE(32002, "error.auth.failure"),
     AUTH_LOGIN_TYPE_NOT_NULL(32003, "error.auth.not.null"),
     LOGOUT_FAILURE(32004, "error.auth.logout.failure"),
-    INVALID_REFRESH_TOKEN(32005, "error.auth.token.invalid");
+    INVALID_REFRESH_TOKEN(32005, "error.auth.token.invalid"),
+    ROLE_EXIST(32006, "error.role.exist"),
+    ROLE_NOT_EXIST(32007, "error.role.not.exist"),
+    ROLE_UPDATE_FAILED(32008, "error.role.update.failed"),
+    ROLE_DETAIL_INVALID_TYPE(32009, "error.role.detail.invalid.type")
+    ;
     private final Integer code;
     private final String key;
 }

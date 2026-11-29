@@ -9,9 +9,9 @@ import com.zeeyeh.quyvera.common.core.entity.PageResult;
 
 /**
  * 登录历史业务接口
-* @author Administrator
-* @date  2026-10-23 23:40:26
-*/
+ * @author Administrator
+ * @date  2026-10-23 23:40:26
+ */
 public interface UserLoginLogService extends IService<UserLoginLog> {
 
     /**

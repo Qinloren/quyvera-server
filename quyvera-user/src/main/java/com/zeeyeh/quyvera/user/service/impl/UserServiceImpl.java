@@ -99,6 +99,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public UserVo getUserById(Long userId) {
         User user = this.getById(userId);
+        BusinessAsserts.check(user == null, UserErrorCode.USER_NOT_EXIST);
         return userConvert.toVo(user);
     }
 
@@ -215,7 +216,7 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
                 .set(User::getStatus, status)
                 .eq(User::getId, userId)
                 .update();
-        if (updated) {
+        if (!updated) {
             throw new BusinessExceptions(UserErrorCode.USER_UPDATE_FAILED);
         }
     }
