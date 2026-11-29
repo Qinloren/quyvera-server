@@ -1,9 +1,12 @@
 package com.zeeyeh.quyvera.common.config;
 
 import com.zeeyeh.quyvera.common.config.properties.AppSecurityProperties;
+import com.zeeyeh.quyvera.common.filter.AuthorizationFilter;
+import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
@@ -12,6 +15,7 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -25,19 +29,17 @@ import java.util.List;
 @AutoConfiguration
 @EnableWebSecurity
 @EnableMethodSecurity
+@ConditionalOnWebApplication(type = ConditionalOnWebApplication.Type.SERVLET)
 @ConditionalOnProperty(prefix = "app.security", name = "enabled", havingValue = "true")
 @EnableConfigurationProperties(AppSecurityProperties.class)
+@RequiredArgsConstructor
 public class AppSecurityConfiguration {
 
     private final AppSecurityProperties properties;
 
-    public AppSecurityConfiguration(AppSecurityProperties properties) {
-        this.properties = properties;
-    }
-
     @Bean
     @ConditionalOnMissingBean(SecurityFilterChain.class)
-    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) {
+    public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         List<String> whitelist = properties.getWhitelist();
         return httpSecurity
                 .csrf(AbstractHttpConfigurer::disable)
@@ -47,10 +49,7 @@ public class AppSecurityConfiguration {
                 .authorizeHttpRequests(customizer -> customizer
                         .requestMatchers(whitelist.toArray(String[]::new)).permitAll()
                         .anyRequest().authenticated())
-//                .addFilterBefore(new AuthorizationFilter(properties, secret, expire), UsernamePasswordAuthenticationFilter.class)
-//                .exceptionHandling(exceptionHandling -> exceptionHandling
-//                        .authenticationEntryPoint(new UnifiedAuthenticationHandler())
-//                        .accessDeniedHandler(new UnifiedAccessDeniedHandler()))
+                .addFilterBefore(new AuthorizationFilter(), AnonymousAuthenticationFilter.class)
                 .build();
     }
 

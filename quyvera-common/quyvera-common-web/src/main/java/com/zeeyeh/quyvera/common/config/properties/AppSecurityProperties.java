@@ -21,17 +21,7 @@ public class AppSecurityProperties {
     private boolean enabled = false;
 
     /**
-     * 白名单列表，用于排除不需要安全验证的URL路径
+     * 白名单路由
      */
     private List<String> whitelist = new ArrayList<>();
-
-    /**
-     * 用户ID头名称
-     */
-    private String userIdHeader = "X-User-Id";
-
-    /**
-     * 角色头名称
-     */
-    private String rolesHeader = "X-User-Roles";
 }
