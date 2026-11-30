@@ -15,6 +15,11 @@ import java.time.LocalDateTime;
 public class UserRoleRelPageQueryDto {
 
     /**
+     * 用户Id
+     */
+    private Long userId;
+
+    /**
      * 角色Id
      */
     private Long roleId;

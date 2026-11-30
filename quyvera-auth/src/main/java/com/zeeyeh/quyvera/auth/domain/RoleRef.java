@@ -9,7 +9,7 @@ import java.util.regex.Pattern;
  * @author Qinloren
  * @date 2026/11/29 20:07
  */
-public sealed interface RoleRef {
+public sealed interface RoleRef permits RoleRef.ByRoleId, RoleRef.ByRoleCode {
 
     Pattern ID_PATTERN = Pattern.compile("\\d{1,19}");
 

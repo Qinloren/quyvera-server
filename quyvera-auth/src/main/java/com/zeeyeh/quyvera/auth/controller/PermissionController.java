@@ -1,10 +1,15 @@
 package com.zeeyeh.quyvera.auth.controller;
 
+import com.zeeyeh.quyvera.auth.domain.PermissionRef;
+import com.zeeyeh.quyvera.auth.domain.RoleRef;
 import com.zeeyeh.quyvera.auth.dto.PermissionCreateDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionPageQueryDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionUpdateDto;
+import com.zeeyeh.quyvera.auth.dto.RolePermissionRelPageQueryDto;
 import com.zeeyeh.quyvera.auth.service.PermissionService;
+import com.zeeyeh.quyvera.auth.service.RolePermissionRelService;
 import com.zeeyeh.quyvera.auth.vo.PermissionVo;
+import com.zeeyeh.quyvera.auth.vo.RolePermissionRelVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
@@ -25,6 +30,7 @@ import java.util.List;
 public class PermissionController {
 
     private final PermissionService permissionService;
+    private final RolePermissionRelService rolePermissionRelService;
 
     /**
      * 创建权限
@@ -107,5 +113,48 @@ public class PermissionController {
     @PluginEvent(value = PermissionSearchTreePostEvent.class, phase = PluginEvent.Phase.POST)
     public List<PermissionVo> pageQueryTree(PermissionPageQueryDto dto) {
         return permissionService.pageQueryTree(dto);
+    }
+
+
+    /**
+     * 绑定角色权限
+     * @param role 角色
+     * @param permission 权限
+     * @return 角色-权限关联信息
+     */
+    @PostMapping("/bind/{role}/{permission}")
+    public RolePermissionRelVo bindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
+        return rolePermissionRelService.bind(role, permission);
+    }
+
+    /**
+     * 解绑角色权限
+     * @param role 角色
+     * @param permission 权限
+     * @return 角色-权限关联信息
+     */
+    @PostMapping("/unbind/{role}/{permission}")
+    public RolePermissionRelVo unbindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
+        return rolePermissionRelService.unbind(role, permission);
+    }
+
+    /**
+     * 获取角色关联所有权限
+     * @param roleId 角色Id
+     * @return 权限列表
+     */
+    @GetMapping("/list/role")
+    public List<RolePermissionRelVo> listByRole(Long roleId) {
+        return rolePermissionRelService.listRelByRoleId(roleId);
+    }
+
+    /**
+     * 分页查询角色关联权限
+     * @param dto 分页查询参数
+     * @return 分页查询结果
+     */
+    @GetMapping("/search/role")
+    public PageResult<RolePermissionRelVo> searchByRole(RolePermissionRelPageQueryDto dto) {
+        return rolePermissionRelService.pageQuery(dto);
     }
 }

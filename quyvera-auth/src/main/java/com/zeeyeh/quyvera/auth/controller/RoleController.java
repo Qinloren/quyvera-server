@@ -134,7 +134,7 @@ public class RoleController {
      * @param role 角色
      * @return 用户-角色关联视图对象
      */
-    @PostMapping("/bind/{user}/{role}")
+    @PostMapping("/unbind/{user}/{role}")
     public UserRoleRelVo unbindUser(@PathVariable UserRef user, @PathVariable RoleRef role) {
         return userRoleRelService.unbind(user, role);
     }
@@ -154,7 +154,7 @@ public class RoleController {
      * @param dto 分页查询参数
      * @return 分页查询结果
      */
-    @GetMapping("/user/search")
+    @GetMapping("/search/user")
     public PageResult<UserRoleRelVo> searchByUser(UserRoleRelPageQueryDto dto) {
         return userRoleRelService.pageQuery(dto);
     }

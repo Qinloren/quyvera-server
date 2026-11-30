@@ -32,9 +32,9 @@ public interface UserRoleRelService extends IService<UserRoleRel> {
     UserRoleRelVo unbind(UserRef user, RoleRef role);
 
     /**
-     * 获取用户角色Id
+     * 获取用户-角色关联
      * @param userId 用户Id
-     * @return 角色Id
+     * @return 用户-角色关联
      */
     UserRoleRelVo getRelByUserId(Long userId);
 

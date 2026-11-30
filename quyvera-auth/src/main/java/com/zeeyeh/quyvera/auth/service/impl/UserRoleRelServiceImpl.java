@@ -58,7 +58,7 @@ public class UserRoleRelServiceImpl extends ServiceImpl<UserRoleRelMapper, UserR
         } catch (DuplicateKeyException e) {
             throw new BusinessExceptions(AuthErrorCode.USER_ALREADY_BIND_ROLE);
         }
-        return null;
+        return userRoleRelConvert.toVo(userRoleRel);
     }
 
     @Override
@@ -72,7 +72,7 @@ public class UserRoleRelServiceImpl extends ServiceImpl<UserRoleRelMapper, UserR
         BusinessAsserts.check(relOptional.isEmpty(), AuthErrorCode.USER_NOT_BIND_ROLE);
         UserRoleRel userRoleRel = relOptional.get();
         boolean removed = this.removeById(userRoleRel.getId());
-        BusinessAsserts.check(removed, AuthErrorCode.USER_UNBIND_ROLE_FAILED);
+        BusinessAsserts.check(!removed, AuthErrorCode.USER_UNBIND_ROLE_FAILED);
         return userRoleRelConvert.toVo(userRoleRel);
     }
 
@@ -109,6 +109,7 @@ public class UserRoleRelServiceImpl extends ServiceImpl<UserRoleRelMapper, UserR
         Page<UserRoleRel> page = Page.of(pageNumber, dto.getSize());
         page.addOrder(OrderItem.asc(dto.getSort()));
         Page<UserRoleRel> relPage = this.lambdaQuery()
+                .eq(dto.getUserId() != null, UserRoleRel::getUserId, dto.getUserId())
                 .eq(dto.getRoleId() != null, UserRoleRel::getRoleId, dto.getRoleId())
                 .ge(dto.getCreateTimeStart() != null, UserRoleRel::getCreateTime, dto.getCreateTimeStart())
                 .le(dto.getCreateTimeEnd() != null, UserRoleRel::getCreateTime, dto.getCreateTimeEnd())
@@ -128,7 +129,3 @@ public class UserRoleRelServiceImpl extends ServiceImpl<UserRoleRelMapper, UserR
         );
     }
 }
-
-
-
-
