@@ -1,5 +1,6 @@
 package com.zeeyeh.quyvera.auth.enums;
 
+import com.baomidou.mybatisplus.annotation.EnumValue;
 import com.zeeyeh.quyvera.common.core.enums.BaseEnum;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,6 +17,7 @@ public enum PermissionType implements BaseEnum<Integer> {
     BUTTON(1, "BUTTON"),
     API(2, "API"),
     ;
+    @EnumValue
     private final Integer value;
     private final String description;
 

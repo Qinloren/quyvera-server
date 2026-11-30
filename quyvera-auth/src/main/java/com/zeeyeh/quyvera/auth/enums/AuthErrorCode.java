@@ -33,6 +33,11 @@ public enum AuthErrorCode implements ErrorCode {
     ROLE_NOT_BIND_PERMISSION(32017, "error.role.not.bind.permission"),
     ROLE_UNBIND_PERMISSION_FAILED(32017, "error.unbind.permission.failed"),
     ROLE_NOT_BIND_ANY_PERMISSION(32017, "error.role.not.bind.any.permission"),
+
+    MENU_ALREADY_EXIST(32018, "error.menu.already.exist"),
+    MENU_NOT_EXIST(32019, "error.menu.not.exist"),
+    MENU_UPDATE_FAILED(32020, "error.menu.update.failed"),
+    MENU_DELETE_FAILED(32020, "error.menu.delete.failed"),
     ;
     private final Integer code;
     private final String key;

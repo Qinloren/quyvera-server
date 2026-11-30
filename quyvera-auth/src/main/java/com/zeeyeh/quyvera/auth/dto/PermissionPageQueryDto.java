@@ -3,6 +3,7 @@ package com.zeeyeh.quyvera.auth.dto;
 import com.zeeyeh.quyvera.auth.enums.PermissionType;
 import lombok.*;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
 
@@ -16,6 +17,9 @@ import java.time.LocalDateTime;
 @AllArgsConstructor(access = AccessLevel.PRIVATE)
 @Builder
 public class PermissionPageQueryDto implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
 
     /**
      * 权限Id
