@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.event.user.enums;
+package com.zeeyeh.quyvera.plugin.sdk.model.enums;
 
 import com.zeeyeh.quyvera.common.core.enums.BaseEnum;
 import lombok.AllArgsConstructor;

@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.plugin.sdk.event.user;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserBanStatus;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.UserBanStatus;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 

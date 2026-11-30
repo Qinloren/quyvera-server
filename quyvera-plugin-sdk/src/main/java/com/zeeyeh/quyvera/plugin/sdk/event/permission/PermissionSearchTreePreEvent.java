@@ -2,7 +2,7 @@ package com.zeeyeh.quyvera.plugin.sdk.event.permission;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.enums.PermissionType;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.PermissionType;
 import lombok.Getter;
 import lombok.Setter;
 

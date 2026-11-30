@@ -2,9 +2,7 @@ package com.zeeyeh.quyvera.plugin.sdk.event.auth;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.UserStatus;
 import lombok.Getter;
 import lombok.Setter;
 

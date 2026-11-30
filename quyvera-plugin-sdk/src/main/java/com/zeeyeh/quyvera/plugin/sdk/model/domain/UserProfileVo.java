@@ -1,6 +1,6 @@
-package com.zeeyeh.quyvera.plugin.sdk.event.user.entity;
+package com.zeeyeh.quyvera.plugin.sdk.model.domain;
 
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserGender;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.UserGender;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

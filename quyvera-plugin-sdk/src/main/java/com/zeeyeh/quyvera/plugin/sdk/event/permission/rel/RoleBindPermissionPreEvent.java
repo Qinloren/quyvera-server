@@ -2,8 +2,8 @@ package com.zeeyeh.quyvera.plugin.sdk.event.permission.rel;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.Vetoable;
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.PermissionRef;
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.RoleRef;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.PermissionRef;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.RoleRef;
 import lombok.Getter;
 import lombok.Setter;
 

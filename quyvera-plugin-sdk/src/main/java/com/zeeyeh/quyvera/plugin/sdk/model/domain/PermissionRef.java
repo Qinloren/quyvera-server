@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.event.permission.domain;
+package com.zeeyeh.quyvera.plugin.sdk.model.domain;
 
 import java.util.Objects;
 import java.util.regex.Pattern;

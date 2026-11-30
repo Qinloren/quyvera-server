@@ -1,6 +1,6 @@
 package com.zeeyeh.quyvera.plugin.sdk.auth;
 
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.UserStatus;
 import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.NoArgsConstructor;

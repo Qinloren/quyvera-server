@@ -1,13 +1,8 @@
 package com.zeeyeh.quyvera.plugin.sdk.event.user;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserStatus;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserVo;
 
-import java.io.Serializable;
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**

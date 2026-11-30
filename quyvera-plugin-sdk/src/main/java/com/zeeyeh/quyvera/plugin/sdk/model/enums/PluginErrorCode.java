@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.enums;
+package com.zeeyeh.quyvera.plugin.sdk.model.enums;
 
 import com.zeeyeh.quyvera.common.core.constant.ErrorCode;
 import lombok.AllArgsConstructor;

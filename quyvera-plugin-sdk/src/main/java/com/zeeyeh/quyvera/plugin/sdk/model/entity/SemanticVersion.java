@@ -1,7 +1,7 @@
-package com.zeeyeh.quyvera.plugin.sdk.entity;
+package com.zeeyeh.quyvera.plugin.sdk.model.entity;
 
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
-import com.zeeyeh.quyvera.plugin.sdk.enums.PluginErrorCode;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.PluginErrorCode;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.InvalidPluginException;
 import lombok.Getter;
 import lombok.NonNull;

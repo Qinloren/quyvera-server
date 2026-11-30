@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.entity;
+package com.zeeyeh.quyvera.plugin.sdk.model.entity;
 
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.InvalidPluginException;
 import lombok.AccessLevel;

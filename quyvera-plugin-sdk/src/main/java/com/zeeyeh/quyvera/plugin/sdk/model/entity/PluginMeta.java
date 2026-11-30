@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.entity;
+package com.zeeyeh.quyvera.plugin.sdk.model.entity;
 
 import com.alibaba.fastjson2.JSON;
 import com.alibaba.fastjson2.JSONObject;

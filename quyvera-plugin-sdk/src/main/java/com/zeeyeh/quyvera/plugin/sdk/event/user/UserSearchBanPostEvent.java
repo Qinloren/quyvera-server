@@ -1,12 +1,8 @@
 package com.zeeyeh.quyvera.plugin.sdk.event.user;
 
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserBanVo;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.enums.UserBanStatus;
-import lombok.AllArgsConstructor;
-import lombok.Data;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserBanVo;
 
-import java.time.LocalDateTime;
 import java.util.List;
 
 /**

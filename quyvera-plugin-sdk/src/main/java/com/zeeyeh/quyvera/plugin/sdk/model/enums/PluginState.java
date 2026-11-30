@@ -1,4 +1,4 @@
-package com.zeeyeh.quyvera.plugin.sdk.enums;
+package com.zeeyeh.quyvera.plugin.sdk.model.enums;
 
 /**
  * 插件状态

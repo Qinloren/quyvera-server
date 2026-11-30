@@ -1,6 +1,6 @@
 package com.zeeyeh.quyvera.plugin.sdk.plugin;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.event.Event;
 import com.zeeyeh.quyvera.plugin.sdk.event.EventRegistry;
 import com.zeeyeh.quyvera.plugin.sdk.extension.PluginExtensionRegistry;

@@ -1,6 +1,6 @@
-package com.zeeyeh.quyvera.plugin.sdk.entity.config;
+package com.zeeyeh.quyvera.plugin.sdk.model.entity.config;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 
