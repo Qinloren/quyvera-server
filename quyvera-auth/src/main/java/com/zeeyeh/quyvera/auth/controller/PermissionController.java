@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.auth.controller;
 
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.PermissionRef;
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.RoleRef;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.PermissionRef;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.RoleRef;
 import com.zeeyeh.quyvera.auth.dto.PermissionCreateDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionPageQueryDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionUpdateDto;

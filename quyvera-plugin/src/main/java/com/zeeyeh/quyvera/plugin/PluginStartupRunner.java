@@ -2,8 +2,8 @@ package com.zeeyeh.quyvera.plugin;
 
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.plugin.dto.PluginPageQueryDto;
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
-import com.zeeyeh.quyvera.plugin.sdk.entity.config.PluginMetaLoader;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.config.PluginMetaLoader;
 import com.zeeyeh.quyvera.plugin.service.PluginService;
 import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginLoader;
 import com.zeeyeh.quyvera.plugin.service.plugin.manager.PluginManager;

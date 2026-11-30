@@ -17,7 +17,7 @@ import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.sdk.event.auth.*;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.UserLoginLogSearchPostEvent;
 import com.zeeyeh.quyvera.plugin.sdk.event.user.UserLoginLogSearchPreEvent;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserVo;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;

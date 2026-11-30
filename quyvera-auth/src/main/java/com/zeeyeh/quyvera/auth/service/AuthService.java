@@ -3,7 +3,7 @@ package com.zeeyeh.quyvera.auth.service;
 import com.zeeyeh.quyvera.auth.dto.RegisterDto;
 import com.zeeyeh.quyvera.auth.vo.LoginVo;
 import com.zeeyeh.quyvera.auth.vo.RefreshVo;
-import com.zeeyeh.quyvera.plugin.sdk.event.user.entity.UserVo;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserVo;
 import jakarta.servlet.http.HttpServletRequest;
 
 import java.util.Map;

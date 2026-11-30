@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.scanner;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
-import com.zeeyeh.quyvera.plugin.sdk.entity.config.PluginMetaLoader;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.config.PluginMetaLoader;
 import com.zeeyeh.quyvera.plugin.service.plugin.loader.PluginLoader;
 import lombok.extern.slf4j.Slf4j;
 

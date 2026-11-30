@@ -1,6 +1,6 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.loader;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
 import com.zeeyeh.quyvera.plugin.sdk.exceptions.InvalidPluginException;
 import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 import com.zeeyeh.quyvera.plugin.service.plugin.dependency.PluginDependencyManager;

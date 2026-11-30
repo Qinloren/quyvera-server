@@ -1,6 +1,6 @@
 package com.zeeyeh.quyvera.auth.convert;
 
-import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.UserRef;
+import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserRef;
 import org.jspecify.annotations.Nullable;
 import org.springframework.core.convert.converter.Converter;
 import org.springframework.stereotype.Component;

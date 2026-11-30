@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.plugin.service.plugin.manager;
 
-import com.zeeyeh.quyvera.plugin.sdk.entity.PluginMeta;
-import com.zeeyeh.quyvera.plugin.sdk.enums.PluginState;
+import com.zeeyeh.quyvera.plugin.sdk.model.entity.PluginMeta;
+import com.zeeyeh.quyvera.plugin.sdk.model.enums.PluginState;
 import com.zeeyeh.quyvera.plugin.sdk.plugin.AbstractPlugin;
 import com.zeeyeh.quyvera.plugin.service.plugin.event.PluginEventRegistry;
 import com.zeeyeh.quyvera.plugin.service.plugin.extensions.PluginExtensionRegistryBinding;
