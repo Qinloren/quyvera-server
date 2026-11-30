@@ -1,5 +1,9 @@
 package com.zeeyeh.quyvera.auth.controller;
 
+import com.zeeyeh.quyvera.plugin.sdk.event.role.rel.RoleBindUserPostEvent;
+import com.zeeyeh.quyvera.plugin.sdk.event.role.rel.RoleBindUserPreEvent;
+import com.zeeyeh.quyvera.plugin.sdk.event.role.rel.RoleUnBindUserPostEvent;
+import com.zeeyeh.quyvera.plugin.sdk.event.role.rel.RoleUnBindUserPreEvent;
 import com.zeeyeh.quyvera.plugin.sdk.model.domain.RoleRef;
 import com.zeeyeh.quyvera.plugin.sdk.model.domain.UserRef;
 import com.zeeyeh.quyvera.auth.dto.RoleCreateDto;
@@ -124,6 +128,11 @@ public class RoleController {
      * @return 用户-角色关联视图对象
      */
     @PostMapping("/bind/{user}/{role}")
+    @PluginEvent(value = RoleBindUserPreEvent.class, params = {
+            @PluginParam(name = "user", mode = PluginParam.Mode.PROPERTY),
+            @PluginParam(name = "role", mode = PluginParam.Mode.PROPERTY)
+    })
+    @PluginEvent(value = RoleBindUserPostEvent.class, phase = PluginEvent.Phase.POST)
     public UserRoleRelVo bindUser(@PathVariable UserRef user, @PathVariable RoleRef role) {
         return userRoleRelService.bind(user, role);
     }
@@ -135,6 +144,11 @@ public class RoleController {
      * @return 用户-角色关联视图对象
      */
     @PostMapping("/unbind/{user}/{role}")
+    @PluginEvent(value = RoleUnBindUserPreEvent.class, params = {
+            @PluginParam(name = "user", mode = PluginParam.Mode.PROPERTY),
+            @PluginParam(name = "role", mode = PluginParam.Mode.PROPERTY)
+    })
+    @PluginEvent(value = RoleUnBindUserPostEvent.class, phase = PluginEvent.Phase.POST)
     public UserRoleRelVo unbindUser(@PathVariable UserRef user, @PathVariable RoleRef role) {
         return userRoleRelService.unbind(user, role);
     }
@@ -145,6 +159,8 @@ public class RoleController {
      * @return 用户-角色关联视图对象
      */
     @GetMapping("/user/{uid}")
+    @PluginEvent(RoleFindDetailPreEvent.class)
+    @PluginEvent(value = RoleFindDetailPostEvent.class, phase = PluginEvent.Phase.POST)
     public UserRoleRelVo detailByUser(@PathVariable("uid") Long userId) {
         return userRoleRelService.getRelByUserId(userId);
     }
@@ -155,6 +171,8 @@ public class RoleController {
      * @return 分页查询结果
      */
     @GetMapping("/search/user")
+    @PluginEvent(RoleSearchPreEvent.class)
+    @PluginEvent(value = RoleSearchPostEvent.class, phase = PluginEvent.Phase.POST)
     public PageResult<UserRoleRelVo> searchByUser(UserRoleRelPageQueryDto dto) {
         return userRoleRelService.pageQuery(dto);
     }
