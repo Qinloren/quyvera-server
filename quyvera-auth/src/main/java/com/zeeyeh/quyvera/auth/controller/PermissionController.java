@@ -125,7 +125,10 @@ public class PermissionController {
      */
     @PostMapping("/bind/{role}/{permission}")
     @ResponseBody
-    @PluginEvent(RoleBindPermissionPreEvent.class)
+    @PluginEvent(value = RoleBindPermissionPreEvent.class, params = {
+            @PluginParam(name = "role", mode = PluginParam.Mode.PROPERTY),
+            @PluginParam(name = "permission", mode = PluginParam.Mode.PROPERTY)
+    })
     @PluginEvent(value = RoleBindPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public RolePermissionRelVo bindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
         return rolePermissionRelService.bind(role, permission);
@@ -139,7 +142,10 @@ public class PermissionController {
      */
     @PostMapping("/unbind/{role}/{permission}")
     @ResponseBody
-    @PluginEvent(RoleUnBindPermissionPreEvent.class)
+    @PluginEvent(value = RoleUnBindPermissionPreEvent.class, params = {
+            @PluginParam(name = "role", mode = PluginParam.Mode.PROPERTY),
+            @PluginParam(name = "permission", mode = PluginParam.Mode.PROPERTY)
+    })
     @PluginEvent(value = RoleUnBindPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public RolePermissionRelVo unbindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
         return rolePermissionRelService.unbind(role, permission);
