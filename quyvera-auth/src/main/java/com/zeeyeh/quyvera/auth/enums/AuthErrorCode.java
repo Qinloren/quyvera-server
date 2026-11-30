@@ -24,7 +24,11 @@ public enum AuthErrorCode implements ErrorCode {
     USER_ALREADY_BIND_ROLE(32010, "error.user.already.bind.role"),
     USER_NOT_BIND_ROLE(32011, "error.user.not.bind.role"),
     USER_UNBIND_ROLE_FAILED(32012, "error.user.unbind.role.failed"),
-    USER_NOT_BIND_ANY_ROLE(32013, "error.user.not.bind.any.role")
+    USER_NOT_BIND_ANY_ROLE(32013, "error.user.not.bind.any.role"),
+    PERMISSION_CREATE_FAILED(32014, "error.permission.create.failed"),
+    PERMISSION_NOT_EXIST(32015, "error.permission.not.exist"),
+    PERMISSION_ALREADY_EXIST(32015, "error.permission.already.exist"),
+    PERMISSION_UPDATE_FAILED(32016, "error.permission.update.failed")
     ;
     private final Integer code;
     private final String key;

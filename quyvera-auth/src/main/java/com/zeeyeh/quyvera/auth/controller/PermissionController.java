@@ -1,0 +1,111 @@
+package com.zeeyeh.quyvera.auth.controller;
+
+import com.zeeyeh.quyvera.auth.dto.PermissionCreateDto;
+import com.zeeyeh.quyvera.auth.dto.PermissionPageQueryDto;
+import com.zeeyeh.quyvera.auth.dto.PermissionUpdateDto;
+import com.zeeyeh.quyvera.auth.service.PermissionService;
+import com.zeeyeh.quyvera.auth.vo.PermissionVo;
+import com.zeeyeh.quyvera.common.core.entity.PageResult;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
+import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.*;
+import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.StringUtils;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+/**
+ * @author Qinloren
+ * @date 2026/11/30 15:06
+ */
+@RestController
+@RequestMapping("/permission")
+@RequiredArgsConstructor
+public class PermissionController {
+
+    private final PermissionService permissionService;
+
+    /**
+     * 创建权限
+     * @param dto 权限参数
+     * @return 权限详情
+     */
+    @PostMapping("/create")
+    @ResponseBody
+    @PluginEvent(PermissionCreatePreEvent.class)
+    @PluginEvent(value = PermissionCreatePostEvent.class, phase = PluginEvent.Phase.POST)
+    public PermissionVo create(@RequestBody PermissionCreateDto dto) {
+        return permissionService.createPermission(dto);
+    }
+
+    /**
+     * 更新权限
+     * @param permissionId 权限Id
+     * @param dto 更新参数
+     * @return 权限详情
+     */
+    @PostMapping("/update/{permissionId}")
+    @ResponseBody
+    @PluginEvent(value = PermissionUpdatePreEvent.class, params = {
+            @PluginParam(name = "permissionId", mode = PluginParam.Mode.PROPERTY),
+            @PluginParam(name = "dto", mode = PluginParam.Mode.BEAN)
+    })
+    @PluginEvent(value = PermissionUpdatePostEvent.class, phase = PluginEvent.Phase.POST)
+    public PermissionVo update(@PathVariable("permissionId") Long permissionId, @RequestBody PermissionUpdateDto dto) {
+        return permissionService.updatePermission(permissionId, dto);
+    }
+
+    /**
+     * 删除权限
+     * @param permissionId 权限Id
+     */
+    @PostMapping("/delete")
+    @PluginEvent(PermissionDeletePreEvent.class)
+    @PluginEvent(value = PermissionDeletePostEvent.class, phase = PluginEvent.Phase.POST)
+    public void delete(@RequestParam("permissionId") Long permissionId) {
+        permissionService.deletePermission(permissionId);
+    }
+
+    /**
+     * 查询权限详情
+     * @param key 查询键
+     * @return 权限详情
+     */
+    @GetMapping("/detail/{key}")
+    @ResponseBody
+    @PluginEvent(PermissionFindDetailPreEvent.class)
+    @PluginEvent(value = PermissionFindDetailPostEvent.class, phase = PluginEvent.Phase.POST)
+    public PermissionVo detail(@PathVariable("key") String key) {
+        if (StringUtils.isNumeric(key)) {
+            return permissionService.getPermissionById(Long.parseLong(key));
+        }
+        return permissionService.getPermissionByCode(key);
+    }
+
+    /**
+     * 权限搜索
+     * @param dto 分页查询参数
+     * @return 分页结果
+     */
+    @GetMapping("/search")
+    @ResponseBody
+    @PluginEvent(PermissionSearchPreEvent.class)
+    @PluginEvent(value = PermissionSearchPostEvent.class, phase = PluginEvent.Phase.POST)
+    public PageResult<PermissionVo> pageQuery(PermissionPageQueryDto dto) {
+        return permissionService.pageQuery(dto);
+    }
+
+    /**
+     * 权限树搜索
+     * @param dto 分页查询参数
+     * @return 分页结果
+     */
+    @GetMapping("/search/tree")
+    @ResponseBody
+    @PluginEvent(PermissionSearchTreePreEvent.class)
+    @PluginEvent(value = PermissionSearchTreePostEvent.class, phase = PluginEvent.Phase.POST)
+    public List<PermissionVo> pageQueryTree(PermissionPageQueryDto dto) {
+        return permissionService.pageQueryTree(dto);
+    }
+}
