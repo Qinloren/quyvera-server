@@ -17,6 +17,7 @@ import com.zeeyeh.quyvera.auth.vo.PermissionVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
+import com.zeeyeh.quyvera.plugin.sdk.service.PluginApi;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -44,6 +45,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         this.snowflake = snowflake;
     }
 
+    @PluginApi(value = "menu.createMenu", params = {"dto"})
     @Override
     public MenuVo createMenu(MenuCreateDto dto) {
         Menu menu = menuConvert.toEntity(dto);
@@ -58,6 +60,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return menuConvert.toVo(menu);
     }
 
+    @PluginApi(value = "menu.updateMenu", params = {"dto"})
     @Override
     public MenuVo updateMenu(Long menuId, MenuUpdateDto dto) {
         Menu menu = this.getById(menuId);
@@ -82,6 +85,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return menuConvert.toVo(menu);
     }
 
+    @PluginApi(value = "menu.deleteMenu", params = {"dto"})
     @Override
     public void deleteMenu(Long menuId) {
         Menu menu = this.getById(menuId);
@@ -90,6 +94,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         BusinessAsserts.check(!removed, AuthErrorCode.MENU_DELETE_FAILED);
     }
 
+    @PluginApi(value = "menu.getMenuById", params = {"dto"})
     @Override
     public MenuVo getMenuById(Long menuId) {
         Menu menu = this.getById(menuId);
@@ -97,6 +102,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return menuConvert.toVo(menu);
     }
 
+    @PluginApi(value = "menu.getMenuByName", params = {"dto"})
     @Override
     public MenuVo getMenuByName(String menuName) {
         Menu menu = this.lambdaQuery()
@@ -106,6 +112,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         return menuConvert.toVo(menu);
     }
 
+    @PluginApi(value = "menu.pageQuery", params = {"dto"})
     @Override
     public PageResult<MenuVo> pageQuery(MenuPageQueryDto dto) {
         int pageNumber = Math.max(0, dto.getPage() - 1);
@@ -145,6 +152,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         );
     }
 
+    @PluginApi(value = "menu.pageQueryTree", params = {"dto"})
     @Override
     public List<MenuVo> pageQueryTree(MenuPageQueryDto dto) {
         PageResult<MenuVo> pageResult = this.pageQuery(dto);

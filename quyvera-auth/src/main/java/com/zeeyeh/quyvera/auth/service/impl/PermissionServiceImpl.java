@@ -16,6 +16,7 @@ import com.zeeyeh.quyvera.auth.vo.PermissionVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.core.exception.BusinessExceptions;
 import com.zeeyeh.quyvera.common.core.utils.BusinessAsserts;
+import com.zeeyeh.quyvera.plugin.sdk.service.PluginApi;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
@@ -43,6 +44,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         this.snowflake = snowflake;
     }
 
+    @PluginApi(value = "permission.createPermission", params = {"dto"})
     @Override
     public PermissionVo createPermission(PermissionCreateDto dto) {
         Permission permission = permissionConvert.toEntity(dto);
@@ -57,6 +59,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         return permissionConvert.toVo(permission);
     }
 
+    @PluginApi(value = "permission.updatePermission", params = {"dto"})
     @Override
     public PermissionVo updatePermission(Long permissionId, PermissionUpdateDto dto) {
         Permission permission = this.getById(permissionId);
@@ -75,12 +78,14 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         return permissionConvert.toVo(permission);
     }
 
+    @PluginApi(value = "permission.deletePermission", params = {"dto"})
     @Override
     public void deletePermission(Long permissionId) {
         BusinessAsserts.check(this.getById(permissionId) == null, AuthErrorCode.PERMISSION_NOT_EXIST);
         this.removeById(permissionId);
     }
 
+    @PluginApi(value = "permission.getPermissionById", params = {"dto"})
     @Override
     public PermissionVo getPermissionById(Long permissionId) {
         Permission permission = this.getById(permissionId);
@@ -88,6 +93,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         return permissionConvert.toVo(permission);
     }
 
+    @PluginApi(value = "permission.getPermissionByCode", params = {"dto"})
     @Override
     public PermissionVo getPermissionByCode(String code) {
         Permission permission = this.lambdaQuery()
@@ -97,6 +103,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         return permissionConvert.toVo(permission);
     }
 
+    @PluginApi(value = "permission.pageQuery", params = {"dto"})
     @Override
     public PageResult<PermissionVo> pageQuery(PermissionPageQueryDto dto) {
         int pageNumber = Math.max(0, dto.getPage() - 1);
@@ -131,6 +138,7 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         );
     }
 
+    @PluginApi(value = "permission.pageQueryTree", params = {"dto"})
     @Override
     public List<PermissionVo> pageQueryTree(PermissionPageQueryDto dto) {
         PageResult<PermissionVo> pageResult = this.pageQuery(dto);
