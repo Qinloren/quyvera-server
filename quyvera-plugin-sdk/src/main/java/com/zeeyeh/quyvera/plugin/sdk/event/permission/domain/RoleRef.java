@@ -1,6 +1,4 @@
-package com.zeeyeh.quyvera.auth.domain;
-
-import org.jetbrains.annotations.NotNull;
+package com.zeeyeh.quyvera.plugin.sdk.event.permission.domain;
 
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -22,7 +20,7 @@ public sealed interface RoleRef permits RoleRef.ByRoleId, RoleRef.ByRoleCode {
         }
 
         @Override
-        public @NotNull String toString() {
+        public String toString() {
             return "ByRoleId[%s]".formatted(roleId);
         }
     }
@@ -37,7 +35,7 @@ public sealed interface RoleRef permits RoleRef.ByRoleId, RoleRef.ByRoleCode {
         }
 
         @Override
-        public @NotNull String toString() {
+        public String toString() {
             return "ByRoleCode[%s]".formatted(code);
         }
     }

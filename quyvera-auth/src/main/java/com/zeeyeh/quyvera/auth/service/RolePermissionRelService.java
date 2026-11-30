@@ -1,9 +1,9 @@
 package com.zeeyeh.quyvera.auth.service;
 
 import com.baomidou.mybatisplus.spring.service.IService;
-import com.zeeyeh.quyvera.auth.domain.PermissionRef;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.PermissionRef;
 import com.zeeyeh.quyvera.auth.domain.RolePermissionRel;
-import com.zeeyeh.quyvera.auth.domain.RoleRef;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.RoleRef;
 import com.zeeyeh.quyvera.auth.dto.RolePermissionRelPageQueryDto;
 import com.zeeyeh.quyvera.auth.vo.RolePermissionRelVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;

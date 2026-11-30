@@ -1,6 +1,4 @@
-package com.zeeyeh.quyvera.auth.domain;
-
-import org.jetbrains.annotations.NotNull;
+package com.zeeyeh.quyvera.plugin.sdk.event.permission.domain;
 
 import java.util.Objects;
 import java.util.regex.Pattern;
@@ -22,7 +20,7 @@ public sealed interface PermissionRef permits PermissionRef.ById, PermissionRef.
         }
 
         @Override
-        public @NotNull String toString() {
+        public String toString() {
             return "ById[%s]".formatted(permissionId);
         }
     }
@@ -36,7 +34,7 @@ public sealed interface PermissionRef permits PermissionRef.ById, PermissionRef.
         }
 
         @Override
-        public @NotNull String toString() {
+        public String toString() {
             return "ByCode[%s]".formatted(code);
         }
     }

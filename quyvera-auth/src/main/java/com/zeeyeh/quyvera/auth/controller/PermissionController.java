@@ -1,7 +1,7 @@
 package com.zeeyeh.quyvera.auth.controller;
 
-import com.zeeyeh.quyvera.auth.domain.PermissionRef;
-import com.zeeyeh.quyvera.auth.domain.RoleRef;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.PermissionRef;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.domain.RoleRef;
 import com.zeeyeh.quyvera.auth.dto.PermissionCreateDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionPageQueryDto;
 import com.zeeyeh.quyvera.auth.dto.PermissionUpdateDto;
@@ -14,6 +14,7 @@ import com.zeeyeh.quyvera.common.core.entity.PageResult;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginEvent;
 import com.zeeyeh.quyvera.common.plugin.annotations.PluginParam;
 import com.zeeyeh.quyvera.plugin.sdk.event.permission.*;
+import com.zeeyeh.quyvera.plugin.sdk.event.permission.rel.*;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.web.bind.annotation.*;
@@ -123,6 +124,9 @@ public class PermissionController {
      * @return 角色-权限关联信息
      */
     @PostMapping("/bind/{role}/{permission}")
+    @ResponseBody
+    @PluginEvent(RoleBindPermissionPreEvent.class)
+    @PluginEvent(value = RoleBindPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public RolePermissionRelVo bindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
         return rolePermissionRelService.bind(role, permission);
     }
@@ -134,6 +138,9 @@ public class PermissionController {
      * @return 角色-权限关联信息
      */
     @PostMapping("/unbind/{role}/{permission}")
+    @ResponseBody
+    @PluginEvent(RoleUnBindPermissionPreEvent.class)
+    @PluginEvent(value = RoleUnBindPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public RolePermissionRelVo unbindRole(@PathVariable RoleRef role, @PathVariable PermissionRef permission) {
         return rolePermissionRelService.unbind(role, permission);
     }
@@ -144,6 +151,9 @@ public class PermissionController {
      * @return 权限列表
      */
     @GetMapping("/list/role")
+    @ResponseBody
+    @PluginEvent(RoleListPermissionPreEvent.class)
+    @PluginEvent(value = RoleListPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public List<RolePermissionRelVo> listByRole(Long roleId) {
         return rolePermissionRelService.listRelByRoleId(roleId);
     }
@@ -154,6 +164,9 @@ public class PermissionController {
      * @return 分页查询结果
      */
     @GetMapping("/search/role")
+    @ResponseBody
+    @PluginEvent(RoleSearchPermissionPreEvent.class)
+    @PluginEvent(value = RoleSearchPermissionPostEvent.class, phase = PluginEvent.Phase.POST)
     public PageResult<RolePermissionRelVo> searchByRole(RolePermissionRelPageQueryDto dto) {
         return rolePermissionRelService.pageQuery(dto);
     }
