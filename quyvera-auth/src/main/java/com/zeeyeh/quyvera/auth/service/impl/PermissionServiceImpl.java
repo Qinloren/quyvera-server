@@ -22,9 +22,7 @@ import org.springframework.dao.DuplicateKeyException;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -169,8 +167,9 @@ public class PermissionServiceImpl extends ServiceImpl<PermissionMapper, Permiss
         }
         return tree;
     }
+
+    @Override
+    public Set<String> listPermissionCodesByRoleIds(Collection<Long> roleIds) {
+        return Set.of();
+    }
 }
-
-
-
-

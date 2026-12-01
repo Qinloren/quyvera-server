@@ -71,4 +71,9 @@ public class MenuCreatePostEvent extends Event {
      * 重定向地址
      */
     private String redirect;
+
+    /**
+     * 权限Id
+     */
+    private Long permissionId;
 }

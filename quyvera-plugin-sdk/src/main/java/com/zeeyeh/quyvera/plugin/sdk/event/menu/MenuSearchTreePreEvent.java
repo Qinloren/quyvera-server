@@ -106,6 +106,13 @@ public class MenuSearchTreePreEvent extends Event implements Vetoable {
     private String redirect;
 
     /**
+     * 权限Id
+     */
+    @Getter
+    @Setter
+    private Long permissionId;
+
+    /**
      * 创建起始时间
      */
     @Getter

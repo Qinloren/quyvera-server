@@ -99,6 +99,12 @@ public class Menu implements Serializable {
     private String redirect;
 
     /**
+     * 权限Id
+     */
+    @TableField(value = "permission_id")
+    private Long permissionId;
+
+    /**
      * 创建时间
      */
     @TableField(value = "create_time")

@@ -80,6 +80,11 @@ public class MenuSearchTreePostEvent extends Event {
     private String redirect;
 
     /**
+     * 权限Id
+     */
+    private Long permissionId;
+
+    /**
      * 创建起始时间
      */
     private LocalDateTime createTimeStart;

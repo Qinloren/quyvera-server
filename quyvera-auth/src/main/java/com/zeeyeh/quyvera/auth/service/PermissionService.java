@@ -8,7 +8,9 @@ import com.zeeyeh.quyvera.auth.dto.PermissionUpdateDto;
 import com.zeeyeh.quyvera.auth.vo.PermissionVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 
+import java.util.Collection;
 import java.util.List;
+import java.util.Set;
 
 /**
  * 权限业务接口
@@ -65,4 +67,11 @@ public interface PermissionService extends IService<Permission> {
      * @return 树型权限结构
      */
     List<PermissionVo> pageQueryTree(PermissionPageQueryDto dto);
+
+    /**
+     * 批量根据角色Id获取所有权限编码列表
+     * @param roleIds 角色Id列表
+     * @return 权限编码列表
+     */
+    Set<String> listPermissionCodesByRoleIds(Collection<Long> roleIds);
 }

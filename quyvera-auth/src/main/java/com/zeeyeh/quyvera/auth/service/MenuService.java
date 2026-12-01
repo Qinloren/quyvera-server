@@ -8,6 +8,7 @@ import com.zeeyeh.quyvera.auth.dto.MenuUpdateDto;
 import com.zeeyeh.quyvera.auth.vo.MenuVo;
 import com.zeeyeh.quyvera.common.core.entity.PageResult;
 
+import java.util.Collection;
 import java.util.List;
 
 /**
@@ -65,4 +66,11 @@ public interface MenuService extends IService<Menu> {
      * @return 分页查询结果
      */
     List<MenuVo> pageQueryTree(MenuPageQueryDto dto);
+
+    /**
+     * 批量根据角色Id获取菜单列表
+     * @param roleIds 角色Id列表
+     * @return 菜单列表
+     */
+    List<MenuVo> listMenusByRoleIds(Collection<Long> roleIds);
 }

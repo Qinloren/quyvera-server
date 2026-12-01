@@ -85,6 +85,11 @@ public class MenuVo implements Serializable {
     private String redirect;
 
     /**
+     * 权限Id
+     */
+    private Long permissionId;
+
+    /**
      * 创建时间
      */
     private LocalDateTime createTime;

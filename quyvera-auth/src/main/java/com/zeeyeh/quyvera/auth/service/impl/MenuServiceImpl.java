@@ -24,6 +24,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -78,6 +79,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
                 .set(dto.getStatus() != null, Menu::getStatus, dto.getStatus())
                 .set(dto.getKeepAlive() != null, Menu::getKeepAlive, dto.getKeepAlive())
                 .set(StringUtils.isNotBlank(dto.getRedirect()), Menu::getRedirect, dto.getRedirect())
+                .eq(dto.getPermissionId() != null, Menu::getPermissionId, dto.getPermissionId())
                 .eq(Menu::getId, menu.getId())
                 .update();
         BusinessAsserts.check(!updated, AuthErrorCode.MENU_UPDATE_FAILED);
@@ -119,7 +121,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
         Page<Menu> page = Page.of(pageNumber, dto.getSize());
         page.addOrder(OrderItem.asc(dto.getSort()));
         Page<Menu> menuPage = this.lambdaQuery()
-                .eq(dto.getId() != null, Menu::getId, dto.getIcon())
+                .eq(dto.getId() != null, Menu::getId, dto.getId())
                 .eq(dto.getParentId() != null, Menu::getParentId, dto.getParentId())
                 .like(StringUtils.isNotBlank(dto.getMenuName()), Menu::getMenuName, dto.getMenuName())
                 .eq(dto.getMenuType() != null, Menu::getMenuType, dto.getMenuType())
@@ -132,6 +134,7 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
                 .eq(dto.getStatus() != null, Menu::getStatus, dto.getStatus())
                 .eq(dto.getKeepAlive() != null, Menu::getKeepAlive, dto.getKeepAlive())
                 .like(StringUtils.isNotBlank(dto.getRedirect()), Menu::getRedirect, dto.getRedirect())
+                .eq(dto.getPermissionId() != null, Menu::getPermissionId, dto.getPermissionId())
                 .ge(dto.getCreateTimeStart() != null, Menu::getCreateTime, dto.getCreateTimeStart())
                 .le(dto.getCreateTimeEnd() != null, Menu::getCreateTime, dto.getCreateTimeEnd())
                 .ge(dto.getUpdateTimeStart() != null, Menu::getUpdateTime, dto.getUpdateTimeStart())
@@ -182,6 +185,11 @@ public class MenuServiceImpl extends ServiceImpl<MenuMapper, Menu> implements Me
             }
         }
         return tree;
+    }
+
+    @Override
+    public List<MenuVo> listMenusByRoleIds(Collection<Long> roleIds) {
+        return List.of();
     }
 }
 

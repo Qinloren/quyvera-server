@@ -96,6 +96,13 @@ public class MenuCreatePreEvent extends Event implements Vetoable {
     @Setter
     private String redirect;
 
+    /**
+     * 权限Id
+     */
+    @Getter
+    @Setter
+    private Long permissionId;
+
     @Override
     public boolean isVetoed() {
         return vetoed;
